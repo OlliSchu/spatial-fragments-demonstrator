@@ -1,0 +1,124 @@
+/* The base styles, the top bar, and the grid of the workspace. */
+
+:root {
+  font:
+    13px/1.45 Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+/* `hidden` means hidden, whatever a class says.
+   The overlays over the viewport are laid out with `display: flex`, which is an
+   author rule and therefore beats the `display: none` the user agent gives
+   `[hidden]`. Every one of them stayed on screen as an empty box — a strip of
+   borders and padding over the scene with nothing in it. Stated once here
+   rather than per overlay, because the next overlay would repeat the bug. */
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-width: 980px;
+  overflow: hidden;
+}
+button,
+select {
+  font: inherit;
+}
+button {
+  color: inherit;
+}
+.topbar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: 8px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--accent-red);
+  color: var(--text-on-accent);
+  font-weight: 900;
+}
+.topbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+.mode-switch {
+  display: flex;
+  gap: 0;
+}
+.mode-switch button {
+  border-radius: 0;
+  /* "Documents View" is longer than "Asset View" and wrapped onto two lines
+     in a narrow header, which made the tab taller than its neighbour. */
+  white-space: nowrap;
+}
+.mode-switch button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.mode-switch button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.mode-switch button[aria-pressed="true"] {
+  border-color: var(--accent-red);
+  background: var(--accent-red-soft);
+}
+select,
+button {
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  padding: 6px 9px;
+}
+select {
+  min-width: 190px;
+  color: var(--text);
+}
+.unit {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+.status {
+  color: var(--accent-green-text);
+}
+#reload {
+  cursor: pointer;
+}
+#reload:disabled {
+  cursor: progress;
+  color: var(--text-subtle);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 250px minmax(400px, 1fr) 360px;
+  height: calc(100vh - 52px);
+}
+.workspace.outliner-collapsed {
+  grid-template-columns: 0 minmax(400px, 1fr) 360px;
+}
+.workspace.inspector-collapsed {
+  grid-template-columns: 250px minmax(400px, 1fr) 0;
+}
+.workspace.outliner-collapsed.inspector-collapsed {
+  grid-template-columns: 0 minmax(400px, 1fr) 0;
+}

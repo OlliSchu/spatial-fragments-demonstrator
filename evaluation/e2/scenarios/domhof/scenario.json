@@ -1,0 +1,32 @@
+{
+  "id": "domhof",
+  "title": "Domhof 6: where was the crack in the staircase?",
+  "question": "Where was the crack in the staircase at time t, how was it placed, and by whom?",
+  "project": "domhof-6",
+  "authored": ["dataset/graph/scene.ttl"],
+  "base": "base.ru",
+  "query": "semantic/queries/evaluation/e2/domhof-state-at.rq",
+  "steps": [
+    {
+      "id": 1,
+      "label": "The site visit puts the crack in the corridor of the OG",
+      "activity": "http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3",
+      "agent": "http://localhost:4000/scene/spatial-history/agent/surveyor_1",
+      "update": "step-1.ru"
+    },
+    {
+      "id": 2,
+      "label": "The crack is placed on the plan of the DG, one storey too high",
+      "activity": "http://localhost:4000/scene/spatial-history/activity/0018-place-riss-treppenhaus",
+      "agent": "http://localhost:4000/scene/spatial-history/agent/researcher_1",
+      "update": "step-2.ru"
+    },
+    {
+      "id": 3,
+      "label": "The crack is moved one storey down, onto the plan of the OG",
+      "activity": "http://localhost:4000/scene/spatial-history/activity/0019-correct-riss-treppenhaus",
+      "agent": "http://localhost:4000/scene/spatial-history/agent/surveyor_1",
+      "update": "step-3.ru"
+    }
+  ]
+}

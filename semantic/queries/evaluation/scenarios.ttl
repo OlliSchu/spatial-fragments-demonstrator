@@ -1,0 +1,238 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mf:      <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt:      <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix ev:      <vocabulary#> .
+@prefix :        <#> .
+
+#################################################################
+#  Evaluation scenarios
+#
+#  The evaluation mode of the spatial viewer reads this file. Each scenario
+#  names the project that it uses and the queries that the user can select.
+#  Each query names the variables that the viewer shows in the scene. The
+#  relative IRIs resolve against this file.
+#################################################################
+
+<>      a               mf:Manifest ;
+        rdfs:label      "Evaluation scenarios E1 to E3"@en ;
+        mf:entries      ( :e1 :e2 :e3 ) .
+
+#################################################################
+#  E1: Implicit links (Domhof 6)
+#################################################################
+
+:e1     a               ev:Scenario ;
+        dcterms:identifier "E1" ;
+        dcterms:title   "Implicit links"@en ;
+        dcterms:description """Which pictures are near a damage, although no statement
+links a picture to the damage? The damage has a SPOT-AM placement relative to a
+room. The pictures have SPOT-SG placements. The query connects them only through
+the space that they share."""@en ;
+        ev:project      "domhof-6" ;
+        ev:variants     ( :e1-asset-space :e1-document-space ) .
+
+:e1-asset-space
+        a               ev:Query ;
+        dcterms:title   "From the AssetSpace"@en ;
+        qt:query        <e1-asset-space.sparql> ;
+        ev:origin       "damage" ;
+        ev:radius       "radius" ;
+        ev:scope        "storey" ;
+        ev:result       "picture" ;
+        ev:candidates   :e1-metric-only .
+
+:e1-document-space
+        a               ev:Query ;
+        dcterms:title   "From the DocumentSpace"@en ;
+        qt:query        <e1-document-space.sparql> ;
+        ev:context      "plan" ;
+        ev:origin       "damage" ;
+        ev:radius       "radius" ;
+        ev:scope        "storey" ;
+        ev:result       "picture" ;
+        ev:candidates   :e1-metric-only ;
+        ev:sameResultsAs :e1-asset-space .
+
+:e1-metric-only
+        a               ev:Query ;
+        dcterms:title   "Without the storey"@en ;
+        qt:query        <e1-metric-only.sparql> ;
+        ev:origin       "damage" ;
+        ev:radius       "radius" ;
+        ev:result       "picture" .
+
+#################################################################
+#  E2: Provenance (Domhof 6 and Nibelungen bridge)
+#
+#  `npm run eval:e2` reads the graph of each project in data/, and writes the
+#  expected snapshots and the report. The slider of the viewer sets ?t to the
+#  time of a step: the end time of its activity in the graph.
+#################################################################
+
+:e2     a               ev:Scenario ;
+        dcterms:identifier "E2" ;
+        dcterms:title   "Provenance"@en ;
+        dcterms:description """Can every earlier state of the spatial data be
+rebuilt from provenance alone? Each query asks for the state at the time ?t.
+The slider sets ?t to the time of a step of the graph. The scene shows the
+expected state of this step. The verdicts come from npm run eval:e2."""@en ;
+        ev:project      "domhof-6" ;
+        ev:variants     ( :e2-domhof :e2-nbw ) .
+
+:e2-domhof
+        a               ev:Query ;
+        dcterms:title   "Domhof 6: where was the crack in the staircase?"@en ;
+        qt:query        <e2/domhof-state-at.rq> ;
+        ev:project      "domhof-6" ;
+        ev:steps        "domhof" ;
+        ev:result       "space" .
+
+:e2-nbw a               ev:Query ;
+        dcterms:title   "NBW: how were the spans placed?"@en ;
+        qt:query        <e2/nbw-state-at.rq> ;
+        ev:project      "nbw" ;
+        ev:steps        "nbw" ;
+        ev:result       "span" ;
+        ev:markVariable "method" ;
+        ev:markValue    "SPOT-SG" ;
+        ev:showModel    true .
+
+#################################################################
+#  E3: Domain layer (Domhof 6)
+#################################################################
+
+:e3     a               ev:Scenario ;
+        dcterms:identifier "E3" ;
+        dcterms:title   "Domain layer"@en ;
+        dcterms:description """Does the BCF workflow stay intact on top of the spatial and
+the provenance layer? Send BCF API requests step by step. After each request,
+the tab shows the triples that the request added to the graph and removed from
+it. Then download the project as BCF XML and open it in BCF software."""@en ;
+        ev:project      "domhof-6" ;
+        ev:workflow     "bcf" ;
+        ev:exportFrame  "http://localhost:4000/scene/volumespace-projekt-001" ;
+        ev:pictureSpace <http://localhost:4000/scene/pointspace-picture-visit3-og02> ;
+        ev:variants     ( :e3-viewpoint-camera ) .
+
+:e3-viewpoint-camera
+        a               ev:Query ;
+        dcterms:title   "Camera of a Viewpoint"@en ;
+        qt:query        <e3/viewpoint-camera.rq> .
+
+#################################################################
+#  Vocabulary
+#
+#  The terms that only the evaluation mode uses. A variable is given by its
+#  name without "?". The viewer reads its value from the result rows, or from
+#  the first VALUES row of the query. The value can be a space, or a resource
+#  that a space represents.
+#################################################################
+
+ev:Scenario
+        a               rdfs:Class ;
+        rdfs:label      "Scenario"@en ;
+        rdfs:comment    "An evaluation case of the demonstrator, for example E1."@en .
+
+ev:Query
+        a               rdfs:Class ;
+        rdfs:label      "Query"@en ;
+        rdfs:comment    "A SPARQL query of a scenario. qt:query names the query file."@en .
+
+ev:project
+        a               rdf:Property ;
+        rdfs:label      "project"@en ;
+        rdfs:comment    "The project in graph/ that a scenario or a query uses. The viewer switches the graph gateway to this project. The project of a query wins over the project of its scenario."@en .
+
+ev:workflow
+        a               rdf:Property ;
+        rdfs:label      "workflow"@en ;
+        rdfs:comment    "A scenario that the user runs as steps, not as a query. The value names the steps. \"bcf\": BCF API requests, with the triples that each request writes."@en ;
+        rdfs:domain     ev:Scenario .
+
+ev:exportFrame
+        a               rdf:Property ;
+        rdfs:label      "export frame"@en ;
+        rdfs:comment    "The IRI of the space that the BCF XML export of a workflow uses by default, for example the space of the IFC model that BCF software opens."@en ;
+        rdfs:domain     ev:Scenario .
+
+ev:pictureSpace
+        a               rdf:Property ;
+        rdfs:label      "picture space"@en ;
+        rdfs:comment    "The IRI of the space that locates the picture that a workflow selects first for a new BCF Topic. The user can select a different picture."@en ;
+        rdfs:domain     ev:Scenario .
+
+ev:variants
+        a               rdf:Property ;
+        rdfs:label      "variants"@en ;
+        rdfs:comment    "The queries that the user can select for the scenario, in their order."@en ;
+        rdfs:domain     ev:Scenario .
+
+ev:context
+        a               rdf:Property ;
+        rdfs:label      "context"@en ;
+        rdfs:comment    "The variable whose value is the root space of the context that the viewer opens. Without it, the viewer opens the AssetSpace that contains the origin."@en ;
+        rdfs:domain     ev:Query .
+
+ev:origin
+        a               rdf:Property ;
+        rdfs:label      "origin"@en ;
+        rdfs:comment    "The variable whose value is the space, or the resource, that the query starts from."@en ;
+        rdfs:domain     ev:Query .
+
+ev:radius
+        a               rdf:Property ;
+        rdfs:label      "radius"@en ;
+        rdfs:comment    "The variable whose value is the search radius, in the length unit of the AssetSpace. spot-q:nearby measures the gap between the box of the origin and the box of a candidate, so the viewer draws the box of the origin, grown by the radius."@en ;
+        rdfs:domain     ev:Query .
+
+ev:scope
+        a               rdf:Property ;
+        rdfs:label      "scope"@en ;
+        rdfs:comment    "The variable whose value is the space, or the resource, that limits the results, for example a storey."@en ;
+        rdfs:domain     ev:Query .
+
+ev:result
+        a               rdf:Property ;
+        rdfs:label      "result"@en ;
+        rdfs:comment    "The variable whose value is a space, or a resource, that the query finds."@en ;
+        rdfs:domain     ev:Query .
+
+ev:candidates
+        a               rdf:Property ;
+        rdfs:label      "candidates"@en ;
+        rdfs:comment    "A query with fewer conditions. A result of this query that the main query does not find is an excluded candidate."@en ;
+        rdfs:domain     ev:Query ;
+        rdfs:range      ev:Query .
+
+ev:sameResultsAs
+        a               rdf:Property ;
+        rdfs:label      "same results as"@en ;
+        rdfs:comment    "A query that must find the same results. The viewer runs it and shows if the results are equal."@en ;
+        rdfs:domain     ev:Query ;
+        rdfs:range      ev:Query .
+
+ev:steps
+        a               rdf:Property ;
+        rdfs:label      "steps"@en ;
+        rdfs:comment    "The folder in evaluation/e2/fixtures with the scripted steps of the query. The viewer shows a slider over these steps. The slider sets the time ?t of the query to the time of a step."@en ;
+        rdfs:domain     ev:Query .
+
+ev:markVariable
+        a               rdf:Property ;
+        rdfs:label      "mark variable"@en ;
+        rdfs:comment    "A variable of the result rows. A row whose value of this variable equals ev:markValue is marked: its result gets the result highlight. The result of another row shows without the highlight."@en ;
+        rdfs:domain     ev:Query .
+
+ev:markValue
+        a               rdf:Property ;
+        rdfs:label      "mark value"@en ;
+        rdfs:comment    "The value of ev:markVariable that marks a row."@en ;
+        rdfs:domain     ev:Query .
+
+ev:showModel
+        a               rdf:Property ;
+        rdfs:label      "show model"@en ;
+        rdfs:comment    "If true, the scene also shows the IFC models of the project, as context for the results."@en ;
+        rdfs:domain     ev:Query .

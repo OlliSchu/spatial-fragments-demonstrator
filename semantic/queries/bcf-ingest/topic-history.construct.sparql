@@ -1,0 +1,92 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+
+# Statement-level provenance of the mutable Topic fields.
+#
+# Separate from topics.construct.sparql on purpose. A Topic has several mutable
+# fields and each can carry several reifiers, so folding this in would multiply
+# the Topic rows by their history: the cross product the ingest rules warn
+# about, invisible on a small dataset and fatal on a large one.
+#
+# The reification and PROV triples travel raw. modified_date is a MAX over the
+# revision chain, which the ingest derives once rather than per request.
+#
+# One UNION branch per predicate. A variable predicate would stop the planner
+# narrowing the triple term, which is the expensive pattern here.
+CONSTRUCT {
+  ?assertion rdf:reifies <<( ?topic ?predicate ?value )>> ;
+    prov:wasGeneratedBy ?activity ;
+    prov:wasRevisionOf ?previousAssertion ;
+    prov:wasInvalidatedBy ?endingActivity .
+  ?activity prov:endedAtTime ?activityEnd ;
+    prov:wasAssociatedWith ?activityAgent .
+  ?activityAgent dcterms:identifier ?activityAgentId ;
+    foaf:name ?activityAgentName .
+  ?endingActivity prov:endedAtTime ?endingEnd ;
+    prov:wasAssociatedWith ?endingAgent .
+  ?endingAgent dcterms:identifier ?endingAgentId ;
+    foaf:name ?endingAgentName .
+}
+WHERE {
+  ?topic rdf:type bcfOWL:Topic .
+
+  {
+    ?assertion rdf:reifies <<( ?topic dcterms:title ?value )>> .
+    BIND(dcterms:title AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic dcterms:description ?value )>> .
+    BIND(dcterms:description AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic bcfOWL:hasTopicStatus ?value )>> .
+    BIND(bcfOWL:hasTopicStatus AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic bcfOWL:hasTopicType ?value )>> .
+    BIND(bcfOWL:hasTopicType AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic bcfOWL:hasPriority ?value )>> .
+    BIND(bcfOWL:hasPriority AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic bcfOWL:hasStage ?value )>> .
+    BIND(bcfOWL:hasStage AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic bcfOWL:hasLabels ?value )>> .
+    BIND(bcfOWL:hasLabels AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic bcfOWL:hasReferenceLink ?value )>> .
+    BIND(bcfOWL:hasReferenceLink AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic bcfOWL:hasAssignedTo ?value )>> .
+    BIND(bcfOWL:hasAssignedTo AS ?predicate)
+  } UNION {
+    ?assertion rdf:reifies <<( ?topic bcfOWL:hasDueDate ?value )>> .
+    BIND(bcfOWL:hasDueDate AS ?predicate)
+  }
+
+  OPTIONAL { ?assertion prov:wasRevisionOf ?previousAssertion }
+  OPTIONAL {
+    ?assertion prov:wasGeneratedBy ?activity .
+    OPTIONAL { ?activity prov:endedAtTime ?activityEnd }
+    OPTIONAL {
+      ?activity prov:wasAssociatedWith ?activityAgent .
+      OPTIONAL { ?activityAgent dcterms:identifier ?activityAgentId }
+      OPTIONAL { ?activityAgent foaf:name ?activityAgentName }
+    }
+  }
+
+  # When the value stopped being current, and who ended it. A removal is
+  # recorded only here: clearing a field asserts nothing new, so the ending
+  # activity generated no reifier of its own and its date and agent would
+  # otherwise never reach the projection.
+  OPTIONAL {
+    ?assertion prov:wasInvalidatedBy ?endingActivity .
+    OPTIONAL { ?endingActivity prov:endedAtTime ?endingEnd }
+    OPTIONAL {
+      ?endingActivity prov:wasAssociatedWith ?endingAgent .
+      OPTIONAL { ?endingAgent dcterms:identifier ?endingAgentId }
+      OPTIONAL { ?endingAgent foaf:name ?endingAgentName }
+    }
+  }
+}

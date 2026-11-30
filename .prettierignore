@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+package-lock.json
+vendor/
+data/*/dataset/
+contracts/bcf-api/openapi.yaml
+evaluation/e2/fixtures/
+evaluation/e2/report.json
+evaluation/e2/report.md

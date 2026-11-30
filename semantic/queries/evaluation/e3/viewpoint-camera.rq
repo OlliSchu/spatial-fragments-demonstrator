@@ -1,0 +1,21 @@
+# E3: the camera, the pose, and the snapshot of one BCF Viewpoint.
+#
+# The runner replaces the VALUES row with the GUID of the Viewpoint. One row
+# for each camera. ?isObservation is true when the camera is a SOSA
+# Observation, and ?pose is the SPOT space that places the camera.
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX spot:    <https://w3id.org/spot#>
+
+SELECT ?viewpoint ?camera ?isObservation ?pose ?snapshot
+WHERE {
+  VALUES ?viewpointGuid { "7c4ba4dd-71b4-4b16-9915-a5378066a906" }
+  ?viewpoint a bcfOWL:Viewpoint ;
+    dcterms:identifier ?viewpointGuid ;
+    bcfOWL:hasPerspectiveCamera ?camera .
+  BIND (EXISTS { ?camera a sosa:Observation } AS ?isObservation)
+  OPTIONAL { ?pose spot:represents ?camera }
+  OPTIONAL { ?viewpoint bcfOWL:hasSnapshot ?snapshot }
+}

@@ -1,0 +1,36 @@
+# E2: The asserted domain state.
+#
+# Every asserted triple of the default graph, without the provenance that
+# describes it. The E2 runner sends this query directly to Oxigraph after each
+# scenario step. The result is the snapshot of that step.
+#
+# The query tells provenance apart by its structure, not by an IRI pattern:
+#
+#   - A reifier is a resource with rdf:reifies.
+#   - A provenance activity is an activity that generated or invalidated a
+#     reifier. A domain activity, for example the capture of a picture, stays.
+#   - A provenance agent is an agent that only prov:wasAssociatedWith or
+#     prov:agent names. An agent that the domain data names stays.
+
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+CONSTRUCT { ?s ?p ?o }
+WHERE {
+  ?s ?p ?o .
+  MINUS { ?s rdf:reifies ?anyStatement }
+  MINUS {
+    ?anyReifier rdf:reifies ?anyReified ;
+                prov:wasGeneratedBy|prov:wasInvalidatedBy ?s .
+  }
+  MINUS {
+    ?s a ?agentClass .
+    VALUES ?agentClass {
+      prov:Agent prov:Person prov:SoftwareAgent prov:Organization
+    }
+    FILTER NOT EXISTS {
+      ?referrer ?reference ?s .
+      FILTER(?reference NOT IN (prov:wasAssociatedWith, prov:agent))
+    }
+  }
+}

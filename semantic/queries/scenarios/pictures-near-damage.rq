@@ -1,0 +1,22 @@
+# Scenario "Pictures near a damage": the pictures within a radius of a damage,
+# with the distance between their bounding boxes.
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX spot-q: <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX domhof: <http://localhost:4000/scene/>
+
+SELECT ?picture ?distance WHERE {
+  VALUES (?damage ?radius) {
+    (domhof:ref_damage_pointspace-damage-visit3-riss-hinten-links 3.0)
+  }
+  ?damageSpace spot:represents ?damage .
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?cameraSpace spot-q:nearby [
+      spot-q:center ?damageSpace ;
+      spot-q:radius ?radius ;
+      spot-q:value ?distance ] .
+  }
+  ?cameraSpace spot:represents ?picture .
+  ?picture a sosa:Observation .
+}
+ORDER BY ?distance

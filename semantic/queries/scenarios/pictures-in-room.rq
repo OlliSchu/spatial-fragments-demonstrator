@@ -1,0 +1,16 @@
+# Scenario "Pictures in a room": the pictures that SPOT-Q finds inside the
+# volume of a room. No statement links a picture to the room.
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX spot-q: <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX domhof: <http://localhost:4000/scene/>
+
+SELECT ?picture WHERE {
+  VALUES ?room { domhof:ref_space_1-essraum_1-essraum }
+  ?roomSpace spot:represents ?room .
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?cameraSpace spot-q:within [ spot-q:target ?roomSpace ] .
+  }
+  ?cameraSpace spot:represents ?picture .
+  ?picture a sosa:Observation .
+}

@@ -1,0 +1,26 @@
+# Scenario "A damage from a plan": the room of each damage. The surveyor drew
+# the damages of the third site visit on the conversion plans. The rooms were
+# modelled earlier, from the design plans. SPOT-Q relates the two through their
+# placements.
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX spot-q: <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+PREFIX bot: <https://w3id.org/bot#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX domhof: <http://localhost:4000/scene/>
+
+SELECT ?damage ?room ?roomName WHERE {
+  VALUES ?damage {
+    domhof:ref_damage_pointspace-damage-visit3-riss-buero-hinten-links
+    domhof:ref_damage_pointspace-damage-visit3-wasserschaden-gaube
+    domhof:ref_damage_pointspace-damage-visit3-riss-treppenhaus
+  }
+  ?damageSpace spot:represents ?damage .
+  ?roomSpace a spot:VolumeSpace ;
+    spot:represents ?room ;
+    rdfs:label ?roomName .
+  ?room a bot:Space .
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?damageSpace spot-q:within [ spot-q:target ?roomSpace ] .
+  }
+}
+ORDER BY ?damage

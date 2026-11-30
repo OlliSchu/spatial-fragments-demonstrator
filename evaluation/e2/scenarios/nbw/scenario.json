@@ -1,0 +1,58 @@
+{
+  "id": "nbw",
+  "title": "Nibelungen bridge: how were the spans placed?",
+  "question": "How were the spans placed at time t?",
+  "project": "nbw",
+  "authored": ["scene.ttl"],
+  "base": "base.ru",
+  "query": "semantic/queries/evaluation/e2/nbw-state-at.rq",
+  "steps": [
+    {
+      "id": 0,
+      "label": "All spans are placed with SPOT-AM",
+      "activity": "http://localhost:4000/scene/spatial-history/activity/register-0001-spaces",
+      "agent": "http://localhost:4000/scene/spatial-history/agent/blender-exporter",
+      "update": "step-0.ru"
+    },
+    {
+      "id": 1,
+      "label": "Span 1 is refined to SPOT-SG",
+      "activity": "http://localhost:4000/scene/activity-0ccdc08a-00cb-40f6-9c74-6b9e519b231e",
+      "agent": "http://localhost:4000/scene/agent/agent-1",
+      "used": [
+        "http://localhost:4000/scene/documentspace-nibelungen-bridge-project-number"
+      ],
+      "update": "step-1.ru"
+    },
+    {
+      "id": 2,
+      "label": "Span 2 is refined to SPOT-SG",
+      "activity": "http://localhost:4000/scene/activity-6edb75f4-d3e7-4075-b5af-924fe6933cf5",
+      "agent": "http://localhost:4000/scene/agent/agent-1",
+      "used": [
+        "http://localhost:4000/scene/documentspace-nibelungen-bridge-project-number"
+      ],
+      "update": "step-2.ru"
+    },
+    {
+      "id": 3,
+      "label": "Span 3 is refined to SPOT-SG",
+      "activity": "http://localhost:4000/scene/activity-7fe9dabe-b6a6-461f-9361-65bc14fa8cb3",
+      "agent": "http://localhost:4000/scene/agent/agent-1",
+      "used": [
+        "http://localhost:4000/scene/documentspace-nibelungen-bridge-project-number"
+      ],
+      "update": "step-3.ru"
+    },
+    {
+      "id": 4,
+      "label": "Span 4 is refined to SPOT-SG",
+      "activity": "http://localhost:4000/scene/activity-7a1b2e94-26ed-45da-8770-348c5d70402b",
+      "agent": "http://localhost:4000/scene/agent/agent-1",
+      "used": [
+        "http://localhost:4000/scene/documentspace-nibelungen-bridge-project-number"
+      ],
+      "update": "step-4.ru"
+    }
+  ]
+}

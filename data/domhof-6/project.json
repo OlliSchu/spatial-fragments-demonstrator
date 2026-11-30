@@ -1,0 +1,9 @@
+{
+  "title": "Domhof 6, Aachen",
+  "graph": ["dataset/graph/scene.ttl", "spatial-history.trig", "bcf.trig"],
+  "assets": {
+    "/assets/images/": "dataset/pictures/",
+    "/assets/plans/": "dataset/plans/",
+    "/assets/ifc/": "dataset/ifc/"
+  }
+}

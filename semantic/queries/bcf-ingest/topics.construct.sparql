@@ -1,0 +1,78 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+# Topics with every field the BCF Topic response needs.
+#
+# The SKOS concepts referenced by a Topic carry their prefLabel, because the
+# response shows the label rather than the concept IRI.
+CONSTRUCT {
+  ?topic rdf:type bcfOWL:Topic ;
+    bcfOWL:hasProject ?project ;
+    dcterms:identifier ?guid ;
+    dcterms:title ?title ;
+    dcterms:creator ?creator ;
+    dcterms:created ?creationDate ;
+    dcterms:description ?description ;
+    bcfOWL:hasIndex ?index ;
+    bcfOWL:hasDueDate ?dueDate ;
+    bcfOWL:hasReferenceLink ?referenceLink ;
+    bcfOWL:hasAssignedTo ?assignee ;
+    bcfOWL:hasTopicType ?topicType ;
+    bcfOWL:hasTopicStatus ?topicStatus ;
+    bcfOWL:hasPriority ?priority ;
+    bcfOWL:hasStage ?stage ;
+    bcfOWL:hasLabels ?labelResource .
+
+  ?creator dcterms:identifier ?creatorId ;
+    foaf:name ?creatorName .
+  ?assignee dcterms:identifier ?assigneeId ;
+    foaf:name ?assigneeName .
+
+  ?topicType skos:prefLabel ?topicTypeLabel .
+  ?topicStatus skos:prefLabel ?topicStatusLabel .
+  ?priority skos:prefLabel ?priorityLabel .
+  ?stage skos:prefLabel ?stageLabel .
+  ?labelResource skos:prefLabel ?labelValue .
+}
+WHERE {
+  ?topic rdf:type bcfOWL:Topic ;
+    bcfOWL:hasProject ?project ;
+    dcterms:identifier ?guid ;
+    dcterms:title ?title ;
+    dcterms:creator ?creator ;
+    dcterms:created ?creationDate .
+
+  OPTIONAL { ?creator dcterms:identifier ?creatorId }
+  OPTIONAL { ?creator foaf:name ?creatorName }
+
+  OPTIONAL { ?topic dcterms:description ?description }
+  OPTIONAL { ?topic bcfOWL:hasIndex ?index }
+  OPTIONAL { ?topic bcfOWL:hasDueDate ?dueDate }
+
+  OPTIONAL {
+    ?topic bcfOWL:hasAssignedTo ?assignee .
+    OPTIONAL { ?assignee dcterms:identifier ?assigneeId }
+    OPTIONAL { ?assignee foaf:name ?assigneeName }
+  }
+
+  # Single-valued extension links. Each binds at most once per Topic.
+  OPTIONAL {
+    ?topic bcfOWL:hasTopicType ?topicType .
+    ?topicType skos:prefLabel ?topicTypeLabel .
+  }
+  OPTIONAL {
+    ?topic bcfOWL:hasTopicStatus ?topicStatus .
+    ?topicStatus skos:prefLabel ?topicStatusLabel .
+  }
+  OPTIONAL {
+    ?topic bcfOWL:hasPriority ?priority .
+    ?priority skos:prefLabel ?priorityLabel .
+  }
+  OPTIONAL {
+    ?topic bcfOWL:hasStage ?stage .
+    ?stage skos:prefLabel ?stageLabel .
+  }
+}

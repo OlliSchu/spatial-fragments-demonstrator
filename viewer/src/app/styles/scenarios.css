@@ -1,0 +1,168 @@
+/* The left panel tabs and the scenario cards. */
+
+/* The left panel has two tabs: the scenarios, which a first visit opens, and
+   the scene tree. The tabs replace the panel heading. */
+.panel-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.panel-tabs button {
+  flex: 1;
+  padding: 10px 12px 9px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.panel-tabs button:hover {
+  color: var(--text);
+}
+.panel-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent-blue);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* A scenario is a card. The question is the button; the active card opens
+   below it with the explanation, the results, and the query. */
+.scenario-panel {
+  padding: 4px 10px 16px;
+}
+.scenario-intro,
+.scenario-empty {
+  margin: 8px 2px 4px;
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+.panel h3.scenario-group-title {
+  margin: 14px 2px 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.scenario-card {
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-raised);
+}
+.scenario-card.active {
+  border-color: var(--accent-blue);
+  box-shadow: inset 3px 0 var(--accent-blue);
+}
+.scenario-run {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.scenario-run:hover {
+  background: var(--control);
+}
+.scenario-title {
+  font-weight: 600;
+}
+.scenario-question {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.scenario-body {
+  padding: 0 10px 10px;
+  font-size: 12px;
+}
+.scenario-description,
+.scenario-note,
+.scenario-status {
+  margin: 4px 0 8px;
+  color: var(--text-muted);
+}
+.scenario-status.error {
+  color: var(--accent-red-text);
+}
+.scenario-count {
+  margin: 8px 0 4px;
+  color: var(--text-subtle);
+}
+.scenario-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.scenario-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.scenario-result:hover {
+  background: var(--control);
+}
+.scenario-result.selected {
+  background: var(--control);
+  color: var(--accent-yellow-text);
+}
+.scenario-thumb {
+  flex: none;
+  width: 48px;
+  height: 36px;
+  border-radius: 3px;
+  object-fit: cover;
+  background: var(--control);
+}
+.scenario-result-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.scenario-result-detail {
+  color: var(--text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.scenario-query summary {
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.scenario-code {
+  max-height: 260px;
+  margin: 6px 0 0;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.scenario-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}

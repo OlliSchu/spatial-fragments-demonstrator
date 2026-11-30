@@ -1,0 +1,95 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX gom:     <https://w3id.org/gom#>
+PREFIX spot:    <https://w3id.org/spot#>
+PREFIX spot-q:  <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+
+# One Viewpoint by identifier. The identifier is part of the pattern, so the
+# engine starts from that single Viewpoint. The list query in viewpoints.sparql
+# resolves every Viewpoint of a Topic instead, which costs the same work no
+# matter how many rows the caller keeps.
+SELECT ?projectId ?topicGuid ?viewpoint ?guid ?index ?referenceSpace
+       ?projection ?camera ?fieldOfView ?viewToWorldScale ?aspectRatio
+       ?pose ?poseMatrix ?poseLocalMatrix
+       ?snapshot ?snapshotMediaType
+       ?line ?lineStart ?lineEnd
+       ?clippingPlane ?clippingLocation ?clippingDirection
+       ?bitmap ?bitmapGuid ?bitmapMediaType
+       ?bitmapLocation ?bitmapNormal ?bitmapUp ?bitmapHeight
+WHERE {
+  # Every identifier is a literal inside the pattern. The engine starts from
+  # the one Viewpoint instead of resolving the whole Topic and filtering after.
+  ?viewpoint dcterms:identifier "@viewpoint-guid@" ;
+    bcfOWL:hasProject ?project ;
+    bcfOWL:hasTopic ?topic .
+  ?topic dcterms:identifier "@topic-guid@" .
+  ?project dcterms:identifier "@project-id@" ;
+    bcfOWL:referenceSpace ?referenceSpace .
+  BIND("@viewpoint-guid@" AS ?guid)
+  BIND("@project-id@" AS ?projectId)
+  BIND("@topic-guid@" AS ?topicGuid)
+
+  OPTIONAL { ?viewpoint bcfOWL:hasIndex ?index }
+  OPTIONAL {
+    {
+      ?viewpoint bcfOWL:hasPerspectiveCamera ?camera .
+      BIND("perspective" AS ?projection)
+    }
+    UNION
+    {
+      ?viewpoint bcfOWL:hasOrthogonalCamera ?camera .
+      BIND("orthogonal" AS ?projection)
+    }
+    OPTIONAL { ?camera bcfOWL:hasFieldOfView ?fieldOfView }
+    OPTIONAL { ?camera bcfOWL:hasViewToWorldScale ?viewToWorldScale }
+    OPTIONAL { ?camera bcfOWL:hasAspectRatio ?aspectRatio }
+  }
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasSnapshot ?snapshot .
+    OPTIONAL {
+      ?snapshot dcat:distribution/dcat:mediaType ?snapshotMediaType .
+    }
+  }
+  OPTIONAL {
+    ?pose spot:represents ?camera .
+    # Only the appearance carrying a local matrix matters. Walking on to
+    # spot:appearsIn bound a camera context that nothing reads, and that one
+    # hop cost more than the rest of the query together.
+    OPTIONAL {
+      ?pose spot:hasAppearance ?poseAppearance .
+      ?poseAppearance gom:hasTransformationMatrix ?poseLocalMatrix .
+    }
+
+    # @satellite-service-start@
+    # @satellite-service-url@
+    SERVICE <http://localhost:4001/fs/spot-q> {
+      ?pose spot-q:transformationMatrix [
+        spot-q:target ?referenceSpace ;
+        spot-q:value ?poseMatrix
+      ] .
+    }
+    # @satellite-service-end@
+  }
+
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasLine ?line .
+    ?line bcfOWL:hasStartPoint ?lineStart ;
+      bcfOWL:hasEndPoint ?lineEnd .
+  }
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasClippingPlane ?clippingPlane .
+    ?clippingPlane bcfOWL:hasLocation ?clippingLocation ;
+      bcfOWL:hasDirection ?clippingDirection .
+  }
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasBitmap ?bitmap .
+    OPTIONAL { ?bitmap dcterms:identifier ?bitmapGuid }
+    ?bitmap bcfOWL:hasBitmapImage ?bitmapImage ;
+      bcfOWL:hasLocation ?bitmapLocation ;
+      bcfOWL:hasNormal ?bitmapNormal ;
+      bcfOWL:hasUpVector ?bitmapUp ;
+      bcfOWL:hasHeight ?bitmapHeight .
+    ?bitmapImage dcat:distribution/dcat:mediaType ?bitmapMediaType .
+  }
+}

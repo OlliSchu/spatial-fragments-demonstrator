@@ -1,0 +1,111 @@
+/* The walk-through navigation and the axis colors. */
+
+/* The centre mark of walk-through navigation: what the crosshair queries aim
+   at. Drawn as two strokes rather than a dot so it stays visible over both
+   dark scenery and a lit plan. */
+.fps-crosshair {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.fps-crosshair::before,
+.fps-crosshair::after {
+  position: absolute;
+  background: color-mix(in srgb, var(--surface-raised) 80%, transparent);
+  content: "";
+  box-shadow: 0 0 2px color-mix(in srgb, var(--shadow) 80%, transparent);
+}
+.fps-crosshair::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+.fps-crosshair::after {
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+}
+/* The provenance timeline holds the bottom-centre band, so the walk-through
+   overlay sits to the right of it. The two never appear together today —
+   provenance mode has no FPS button — but sharing one strip would make that a
+   silent collision the moment they do. */
+.fps-overlay {
+  position: absolute;
+  z-index: 4;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 260px;
+  padding: 9px 12px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(6px);
+}
+.fps-overlay strong {
+  color: var(--text);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.fps-position {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fps-reference {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fps-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 5px;
+}
+.fps-actions button {
+  flex: 1;
+  padding: 5px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+}
+.fps-actions button:hover {
+  background: var(--control);
+}
+/* Sits with the other viewport controls, opposite the sheet tools. */
+.fps-enter {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  right: 12px;
+  width: auto;
+  padding: 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.axis-x {
+  color: var(--accent-red-text);
+}
+.axis-y {
+  color: var(--accent-green-text);
+}
+.axis-z {
+  color: var(--accent-blue-text);
+}

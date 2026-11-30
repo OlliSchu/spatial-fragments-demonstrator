@@ -1,0 +1,94 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX gom:     <https://w3id.org/gom#>
+PREFIX spot:    <https://w3id.org/spot#>
+PREFIX spot-q:  <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+
+SELECT ?projectId ?topicGuid ?viewpoint ?guid ?index ?referenceSpace
+       ?projection ?camera ?fieldOfView ?viewToWorldScale ?aspectRatio
+       ?pose ?cameraContext ?poseMatrix ?poseLocalMatrix
+       ?snapshot ?snapshotMediaType
+       ?line ?lineStart ?lineEnd
+       ?clippingPlane ?clippingLocation ?clippingDirection
+       ?bitmap ?bitmapGuid ?bitmapMediaType
+       ?bitmapLocation ?bitmapNormal ?bitmapUp ?bitmapHeight
+WHERE {
+  # @scope@
+
+  ?viewpoint a bcfOWL:Viewpoint ;
+    bcfOWL:hasProject ?project ;
+    bcfOWL:hasTopic ?topic ;
+    dcterms:identifier ?guid .
+  ?project dcterms:identifier ?projectId ;
+    bcfOWL:referenceSpace ?referenceSpace .
+  ?topic dcterms:identifier ?topicGuid .
+  FILTER(
+    ?projectId = ?requestedProjectId && ?topicGuid = ?requestedTopicGuid
+  )
+
+  OPTIONAL { ?viewpoint bcfOWL:hasIndex ?index }
+  OPTIONAL {
+    {
+      ?viewpoint bcfOWL:hasPerspectiveCamera ?camera .
+      BIND("perspective" AS ?projection)
+    }
+    UNION
+    {
+      ?viewpoint bcfOWL:hasOrthogonalCamera ?camera .
+      BIND("orthogonal" AS ?projection)
+    }
+    OPTIONAL { ?camera bcfOWL:hasFieldOfView ?fieldOfView }
+    OPTIONAL { ?camera bcfOWL:hasViewToWorldScale ?viewToWorldScale }
+    OPTIONAL { ?camera bcfOWL:hasAspectRatio ?aspectRatio }
+  }
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasSnapshot ?snapshot .
+    OPTIONAL {
+      ?snapshot dcat:distribution/dcat:mediaType ?snapshotMediaType .
+    }
+  }
+  # A Viewpoint without a camera keeps its row here, so snapshot-only
+  # Viewpoints never depend on a satellite result. An outer UNION would double
+  # every row instead, which costs far more than the branch it guards.
+  OPTIONAL {
+    ?pose spot:represents ?camera ;
+      spot:hasAppearance ?poseAppearance .
+    ?poseAppearance spot:appearsIn ?cameraContext .
+    OPTIONAL {
+      ?poseAppearance gom:hasTransformationMatrix ?poseLocalMatrix .
+    }
+
+    # @satellite-service-start@
+    # @satellite-service-url@
+    SERVICE <http://localhost:4001/fs/spot-q> {
+      ?pose spot-q:transformationMatrix [
+        spot-q:target ?referenceSpace ;
+        spot-q:value ?poseMatrix
+      ] .
+    }
+    # @satellite-service-end@
+  }
+
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasLine ?line .
+    ?line bcfOWL:hasStartPoint ?lineStart ;
+      bcfOWL:hasEndPoint ?lineEnd .
+  }
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasClippingPlane ?clippingPlane .
+    ?clippingPlane bcfOWL:hasLocation ?clippingLocation ;
+      bcfOWL:hasDirection ?clippingDirection .
+  }
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasBitmap ?bitmap .
+    OPTIONAL { ?bitmap dcterms:identifier ?bitmapGuid }
+    ?bitmap bcfOWL:hasBitmapImage ?bitmapImage ;
+      bcfOWL:hasLocation ?bitmapLocation ;
+      bcfOWL:hasNormal ?bitmapNormal ;
+      bcfOWL:hasUpVector ?bitmapUp ;
+      bcfOWL:hasHeight ?bitmapHeight .
+    ?bitmapImage dcat:distribution/dcat:mediaType ?bitmapMediaType .
+  }
+}
+ORDER BY ?index ?guid

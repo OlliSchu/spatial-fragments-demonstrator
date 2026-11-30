@@ -1,0 +1,6 @@
+{
+  "gateway": { "port": 4000 },
+  "spotQ": { "port": 4001, "path": "/fs/spot-q" },
+  "bcf": { "port": 4004 },
+  "viewer": { "port": 5173 }
+}

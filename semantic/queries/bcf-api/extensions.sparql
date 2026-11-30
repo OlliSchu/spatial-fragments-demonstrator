@@ -1,0 +1,49 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?projectId ?category ?valueResource ?value
+WHERE {
+  ?project dcterms:identifier ?projectId ;
+    bcfOWL:hasExtensionSchema ?extension .
+
+  {
+    ?extension bcfOWL:hasTypeScheme ?scheme .
+    ?valueResource skos:inScheme ?scheme ; skos:prefLabel ?value .
+    BIND("topic_type" AS ?category)
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasStatusScheme ?scheme .
+    ?valueResource skos:inScheme ?scheme ; skos:prefLabel ?value .
+    BIND("topic_status" AS ?category)
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasLabelScheme ?scheme .
+    ?valueResource skos:inScheme ?scheme ; skos:prefLabel ?value .
+    BIND("topic_label" AS ?category)
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasPriorityScheme ?scheme .
+    ?valueResource skos:inScheme ?scheme ; skos:prefLabel ?value .
+    BIND("priority" AS ?category)
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasStageScheme ?scheme .
+    ?valueResource skos:inScheme ?scheme ; skos:prefLabel ?value .
+    BIND("stage" AS ?category)
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasUser ?valueResource .
+    OPTIONAL { ?valueResource dcterms:identifier ?userId }
+    OPTIONAL { ?valueResource foaf:name ?userName }
+    BIND(COALESCE(?userId, ?userName, STR(?valueResource)) AS ?value)
+    BIND("users" AS ?category)
+  }
+}
+ORDER BY ?projectId ?category ?valueResource ?value

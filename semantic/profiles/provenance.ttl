@@ -1,0 +1,181 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prof:    <http://www.w3.org/ns/dx/prof/> .
+@prefix role:    <http://www.w3.org/ns/dx/prof/role/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix :        <profiles/> .
+
+#################################################################
+#  Provenance profile
+#
+#  How this deployment records who asserted what, and when. The convention is
+#  not derivable from the data: a consumer that reads a reifying entity without
+#  knowing this profile cannot tell a current statement from a superseded one.
+#################################################################
+
+:provenance
+        a               prof:Profile ;
+        dcterms:title   "Spatial Fragments Demonstrator provenance profile"@en ;
+        dcterms:description """Statement-level provenance with RDF 1.2 reification and
+PROV-O. Declares the current-state strategy, so a consumer knows which
+statements are asserted now and which are history."""@en ;
+        dcterms:issued  "2026-07-31"^^xsd:date ;
+        prof:hasToken   "provenance" ;
+        prof:isProfileOf :base-linked-data ;
+        rdfs:seeAlso    <> .
+
+#################################################################
+#  Statement mechanism
+#################################################################
+
+:provenance prof:hasResource :provenance-statement-mechanism .
+
+:provenance-statement-mechanism
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Statement mechanism: RDF 1.2 reification"@en ;
+        dcterms:description """A reifying entity records one asserted version of a
+statement. It carries `rdf:reifies` with a triple term as its object.
+
+    <assertion> rdf:reifies <<( <topic> <status> \"Open\" )>> ;
+                prov:wasGeneratedBy <activity> .
+
+    <activity> prov:endedAtTime \"...\"^^xsd:dateTime ;
+               prov:wasAssociatedWith <agent> .
+
+The time and the agent live on the PROV activity, not on the reifying entity.
+A consumer that wants the author of a change must follow
+`prov:wasGeneratedBy` to the activity.
+
+RDF 1.2 reification does not assert the reified triple. A reifying entity is
+therefore free to describe a statement the dataset no longer asserts, which is
+what makes prior versions reachable."""@en .
+
+#################################################################
+#  Current state
+#################################################################
+
+:provenance prof:hasResource :provenance-current-state .
+
+:provenance-current-state
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Current-state strategy: asserted-current"@en ;
+        dcterms:description """The asserted triple is the current value. History is
+reachable only through reifying entities.
+
+A reifying entity that `prov:wasInvalidatedBy` an activity describes a
+superseded version. Its reified triple is normally no longer asserted.
+
+A consumer reading current state must query the asserted triples and ignore
+triple terms. A consumer reading history must query the reifying entities. The
+two must not be mixed in one basic graph pattern: a triple term is an RDF term,
+never an asserted triple, so it never matches a plain pattern."""@en .
+
+#################################################################
+#  Resource generation
+#################################################################
+
+:provenance prof:hasResource :provenance-resource-generation .
+
+:provenance-resource-generation
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Resource generation and lazy reification"@en ;
+        dcterms:description """Every resource that an activity creates is a `prov:Entity`
+with `prov:wasGeneratedBy` that activity, directly on the resource:
+
+    <space> a prov:Entity ; prov:wasGeneratedBy <activity> .
+
+A statement without a reifying entity holds from the end time of the activity
+that generated its subject. Reification is lazy: a statement gets a reifying
+entity only when it changes. The reifying entity of the old value keeps the
+activity that generated that value, and gets `prov:wasInvalidatedBy` the
+activity that ends it. The new value gets a reifying entity that the changing
+activity generated, with `prov:wasRevisionOf` the old one.
+
+A reader that rebuilds the state at a time T reads a statement as held at T
+if its reifying entity was generated at or before T and not invalidated at or
+before T, or if it has no reifying entity and its subject was generated at or
+before T. This is the reified variant of the provenance chapter.
+
+Spatial data and its history come from the exports of the Blender add-on.
+The graph gateway takes updates only from the BCF service, for BCF data. Its
+mutation pipeline does not follow this rule: it generates no resource, and a
+reifying entity that it adds for an unrecorded old value is generated and
+invalidated by the same activity. A reader treats such an entity as a value
+that held from the start."""@en .
+
+#################################################################
+#  Append-only mutation
+#################################################################
+
+:provenance prof:hasResource :provenance-append-only .
+
+:provenance-append-only
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Append-only mutation"@en ;
+        dcterms:description """A change adds a new reifying entity and its activity. It
+does not edit or delete an existing one. A superseded entity is marked with
+`prov:wasInvalidatedBy` and kept.
+
+Provenance is generated by the mutation pipeline, never by editing RDF files by
+hand."""@en .
+
+#################################################################
+#  Writing through SPARQL Update
+#################################################################
+
+:provenance prof:hasResource :provenance-write-path .
+
+:provenance-write-path
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Writing through SPARQL Update"@en ;
+        dcterms:description """Writes enter as ordinary SPARQL 1.1 Update at `POST
+/sparql`. The server computes the delta an update produces, classifies each
+changed predicate, and generates its own provenance — a client cannot supply
+`prov:wasGeneratedBy`, `prov:wasAssociatedWith`, or any other reifier content
+itself, because those facts describe who the server believes made the change,
+not what the client asserts.
+
+A predicate is classified one of three ways:
+
+  - Versioned: the statement gets a server-generated `prov:Entity` reifier. A
+    superseded value's assertion is revised and invalidated.
+  - Immutable: writable only when the update creates the resource, refused on
+    an existing one.
+  - Unlisted: writes through with no provenance and no registration. Most
+    predicates are unlisted; a predicate is registered only when its history
+    is deliberately worth keeping.
+
+Replacing a single-valued field is the ordinary SPARQL idiom, and nothing
+more:
+
+    DELETE { <topic> dcterms:title ?old }
+    INSERT { <topic> dcterms:title \"Revised title\"@en }
+    WHERE  { <topic> dcterms:title ?old }
+
+The server does not infer the removal from the insertion. A client that omits
+the `DELETE` half leaves two titles; the shape enforcing `sh:maxCount 1` on the
+field then rejects the whole update, naming the predicate, the resource, and
+the values already present.
+
+A file cannot travel inside SPARQL Update text. Upload it to `POST /blobs`
+first — the request body is the raw bytes, `Content-Type` names the media
+type — and reference the content-addressed IRI the response returns in the
+update that follows."""@en .
+
+#################################################################
+#  Vocabulary
+#################################################################
+
+:provenance prof:hasResource :provenance-vocabulary .
+
+:provenance-vocabulary
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Vocabulary ;
+        dcterms:title   "PROV-O"@en ;
+        dcterms:format  "text/turtle" ;
+        prof:hasArtifact <http://www.w3.org/ns/prov-o#> .

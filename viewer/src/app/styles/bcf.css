@@ -1,0 +1,250 @@
+/* The BCF panel: the Topic list, the modal dialog, and the forms. */
+
+/* Topic list. One create action on top, then nothing but Topics. */
+.bcf-project {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-weight: 700;
+}
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.list-count {
+  color: var(--text-subtle);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.topic-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.topic-list li + li {
+  border-top: 1px solid var(--line);
+}
+.topic {
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+.topic strong,
+.topic span {
+  display: block;
+}
+.topic span {
+  margin-top: 3px;
+  color: var(--text-subtle);
+  font-size: 11px;
+}
+.viewpoint-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface-raised);
+}
+.viewpoint-row:hover {
+  border-color: var(--accent-yellow);
+}
+.viewpoint-row button + button {
+  margin-left: 8px;
+}
+/* A thumbnail beside the action, not a full-width preview above it. The image
+   is here to tell two Viewpoints apart at a glance, which a small one does;
+   at panel width it pushed every other row off the screen.
+   `flex-shrink: 0` keeps it square-ish when the label beside it is long, and
+   `object-fit: cover` crops rather than distorts whatever aspect ratio the
+   captured viewport happened to have. */
+.viewpoint-snapshot {
+  flex-shrink: 0;
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.playback-note {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 9px 11px;
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface-raised);
+}
+cite {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-subtle);
+  font-size: 11px;
+  font-style: normal;
+}
+.error {
+  color: var(--accent-red-text) !important;
+}
+
+/* The modal dialog. Creating and editing a Topic happens here, so the Topic
+   list itself stays a list. */
+.modal {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--shadow) 60%, transparent);
+}
+.modal::backdrop {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+#modal-body {
+  padding: 16px 18px 18px;
+}
+.modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -16px -18px 14px;
+  padding: 12px 14px 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-heading h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+}
+.modal-close {
+  padding: 3px 8px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.modal-close:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.modal-actions button {
+  cursor: pointer;
+}
+
+/* Creation forms. Inputs inherit the panel's dark surface rather than the
+   browser default, which would sit as a bright block in the sidebar. */
+.bcf-input {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  box-sizing: border-box;
+}
+textarea.bcf-input {
+  min-height: 64px;
+  resize: vertical;
+}
+.bcf-field {
+  display: block;
+  margin: 6px 0;
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+.bcf-field select {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.comment-form {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* The Topic's own values, laid out like the edit form's fields so reading and
+   editing agree on order and naming. */
+.topic-facts {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 0 12px;
+  margin: 10px 0 12px;
+}
+.topic-facts dt,
+.topic-facts dd {
+  margin: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.topic-facts dt {
+  color: var(--text-subtle);
+  font-size: 11px;
+  text-transform: none;
+}
+.topic-facts dd {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.topic-facts .unset {
+  color: var(--text-subtle);
+  font-style: italic;
+}
+.topic-description {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.topic-modified {
+  margin: 0 0 6px;
+  color: var(--text-subtle);
+  font-size: 10px;
+  font-style: italic;
+}
+
+/* A history entry in the Topic timeline. It sits in the same column as the
+   comments it is interleaved with, but reads as a note rather than as
+   something someone wrote: no quote bar, dimmer, and set in smaller type. */
+.timeline-event {
+  margin: 10px 0;
+  padding: 7px 11px;
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface);
+}
+.timeline-change {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.timeline-change + .timeline-change {
+  margin-top: 3px;
+}

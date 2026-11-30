@@ -1,0 +1,125 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prof:    <http://www.w3.org/ns/dx/prof/> .
+@prefix role:    <http://www.w3.org/ns/dx/prof/role/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix :        <profiles/> .
+
+#################################################################
+#  Spatial profile
+#
+#  How this deployment models space with SPOT. A consumer that reads a
+#  coordinate without knowing which space it belongs to, and what that space
+#  represents, will place it wrongly.
+#################################################################
+
+:spatial
+        a               prof:Profile ;
+        dcterms:title   "Spatial Fragments Demonstrator spatial profile"@en ;
+        dcterms:description """SPOT spaces, appearances, and units as used by this
+deployment. Declares the space-and-appearance separation and the unit
+convention that coordinates depend on."""@en ;
+        dcterms:issued  "2026-07-31"^^xsd:date ;
+        prof:hasToken   "spatial" ;
+        prof:isProfileOf :base-linked-data ;
+        rdfs:seeAlso    <> .
+
+#################################################################
+#  Vocabulary
+#################################################################
+
+:spatial prof:hasResource :spatial-vocabulary , :spatial-modules , :spatial-query-vocabulary .
+
+:spatial-vocabulary
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Vocabulary ;
+        dcterms:title   "SPOT"@en ;
+        dcterms:format  "text/turtle" ;
+        prof:hasArtifact <https://w3id.org/spot> .
+
+:spatial-modules
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Vocabulary ;
+        dcterms:title   "SPOT geometry and asset modules, BOT, RELOC"@en ;
+        dcterms:description """`spot-sg` carries bounding boxes and geometry, `spot-am`
+the asset model. BOT supplies the building topology that a space represents.
+RELOC carries relative location."""@en ;
+        dcterms:format  "text/turtle" ;
+        prof:hasArtifact <https://w3id.org/spot/sg> ,
+                         <https://w3id.org/spot/am> ,
+                         <https://w3id.org/bot> ,
+                         <https://w3id.org/reloc> .
+
+:spatial-query-vocabulary
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Vocabulary ;
+        dcterms:title   "SPOT query extension vocabulary"@en ;
+        dcterms:description "The magic-predicate and function contract of the SPOT-Q satellite from the spot-demonstrator repository."@en ;
+        dcterms:format  "text/turtle" ;
+        dcterms:conformsTo <https://design-computation-rwth.github.io/spot-demonstrator/spot-q> ;
+        prof:hasArtifact <https://design-computation-rwth.github.io/spot-demonstrator/spot-q> .
+
+#################################################################
+#  Space and appearance
+#################################################################
+
+:spatial prof:hasResource :spatial-space-appearance .
+
+:spatial-space-appearance
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Space and appearance are separate"@en ;
+        dcterms:description """A space is a coordinate system. An appearance is the
+placement of one thing inside one space. The same physical element can appear
+in several spaces at once, so its position is never a property of the element
+itself.
+
+    <element-space> spot:hasAppearance <appearance> .
+    <appearance> spot:appearsIn <asset-space> .
+
+A consumer that wants a coordinate must read it from the appearance, and must
+read the space that the appearance `spot:appearsIn` to know what frame the
+coordinate is in.
+
+`spot:represents` links a space to the real thing it stands for, normally a
+BOT element. It is the bridge between geometry and building topology."""@en .
+
+#################################################################
+#  Units
+#################################################################
+
+:spatial prof:hasResource :spatial-units .
+
+:spatial-units
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Units are declared per space"@en ;
+        dcterms:description """Each space carries `qudt:hasUnit`. The unit is not global
+and is not implied by the coordinate values.
+
+An `spot:AssetSpace` normally uses `unit:M`. A `spot:DocumentSpace` can use any
+declared unit. It can also have two or three nonzero dimensions. A consumer must
+read the unit and bounds before it compares or converts coordinates.
+
+A bounding box is a `spot-sg:boundingBoxArray` literal holding
+`[minX,minY,minZ,maxX,maxY,maxZ]` in the unit of its space. It is a typed
+literal, so a consumer parses the lexical form rather than following
+properties."""@en .
+
+#################################################################
+#  Project reference space
+#################################################################
+
+:spatial prof:hasResource :spatial-reference-space .
+
+:spatial-reference-space
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Project reference space"@en ;
+        dcterms:description """`bcfOWL:referenceSpace` names the one `spot:AssetSpace`
+that a project's BCF coordinates are expressed in. It is the single spatial
+contract between the BCF interchange profile and this one.
+
+A BCF viewpoint camera is a `sosa:Observation`. Its pose is described
+externally by a `spot:PointSpace` through `spot:represents`, not by properties
+on the viewpoint."""@en .

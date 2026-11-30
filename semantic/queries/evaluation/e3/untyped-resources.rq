@@ -1,0 +1,14 @@
+# E3: the resources without rdf:type.
+#
+# A resource is the subject of a triple. The ablation must not leave a
+# resource of which it removed the type. The E3 test runs the query before
+# and after the ablation and compares the two lists.
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?resource
+WHERE {
+  ?resource ?p ?o .
+  FILTER NOT EXISTS { ?resource rdf:type ?type }
+}
+ORDER BY ?resource

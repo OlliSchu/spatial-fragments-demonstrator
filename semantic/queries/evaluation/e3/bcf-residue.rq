@@ -1,0 +1,28 @@
+# E3: the triples with a bcfOWL term after the ablation.
+#
+# The result must be empty: no triple has a bcfOWL term, and no reifier
+# names a statement with a bcfOWL term.
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?s ?p ?o
+WHERE {
+  {
+    ?s ?p ?o .
+    FILTER (
+      STRSTARTS(STR(?p), "https://w3id.org/bcfOWL#")
+      || (isIRI(?o) && STRSTARTS(STR(?o), "https://w3id.org/bcfOWL#"))
+    )
+  }
+  UNION
+  {
+    ?s rdf:reifies ?o .
+    ?s rdf:reifies <<( ?ts ?tp ?to )>> .
+    BIND (rdf:reifies AS ?p)
+    FILTER (
+      STRSTARTS(STR(?tp), "https://w3id.org/bcfOWL#")
+      || (isIRI(?to) && STRSTARTS(STR(?to), "https://w3id.org/bcfOWL#"))
+    )
+  }
+}
+LIMIT 100

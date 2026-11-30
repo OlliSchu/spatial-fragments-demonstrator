@@ -1,0 +1,67 @@
+/* The syntax colors of Turtle, TriG, and JSON. */
+
+/* Syntax colours of Turtle, TriG, and JSON. A link keeps its colour. */
+.code-comment {
+  color: var(--text-subtle);
+  font-style: italic;
+}
+.code-keyword {
+  color: var(--accent-red-text);
+}
+.code-iri,
+.code-name,
+.code-key {
+  color: var(--accent-blue-text);
+}
+.code-string {
+  color: var(--accent-green-text);
+}
+.code-language,
+.code-number {
+  color: var(--accent-yellow-text);
+}
+.code-punctuation {
+  color: var(--text-muted);
+}
+.e3-workflow a {
+  color: var(--accent-blue-text);
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.e3-workflow a:hover,
+.e3-workflow a:focus-visible {
+  text-decoration-style: solid;
+}
+.e3-workflow a.code-string {
+  color: var(--accent-green-text);
+}
+.e3-added {
+  border-left: 3px solid var(--accent-green-text);
+}
+.e3-removed {
+  border-left: 3px solid var(--accent-red-text);
+}
+.e3-terms {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 8px;
+  margin: 4px 0;
+  font:
+    11px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.e3-terms dt {
+  color: var(--text-muted);
+}
+.e3-terms dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.e3-terms dt,
+.e3-terms dd {
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}

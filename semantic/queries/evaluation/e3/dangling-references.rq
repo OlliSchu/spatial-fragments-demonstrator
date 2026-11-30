@@ -1,0 +1,31 @@
+# E3: the IRIs that the graph refers to, but does not describe.
+#
+# A reference is an IRI in the object of a triple, or in the subject or the
+# object of a triple term. The graph describes an IRI when it is the subject
+# of a triple. The objects of rdf:type are classes and are not counted.
+#
+# Some IRIs are outside the graph by design, for example the files in
+# /assets and the terms of a vocabulary. The E3 test runs the query before
+# and after the ablation and compares the two lists: the ablation must not
+# add an IRI to the list.
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?iri
+WHERE {
+  {
+    ?s ?p ?iri .
+    FILTER (?p != rdf:type)
+  }
+  UNION
+  {
+    ?reifier rdf:reifies <<( ?iri ?tp ?to )>> .
+  }
+  UNION
+  {
+    ?reifier rdf:reifies <<( ?ts ?tp ?iri )>> .
+  }
+  FILTER isIRI(?iri)
+  FILTER NOT EXISTS { ?iri ?anyPredicate ?anyObject }
+}
+ORDER BY ?iri

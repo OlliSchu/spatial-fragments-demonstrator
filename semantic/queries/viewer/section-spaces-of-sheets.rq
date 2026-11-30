@@ -1,0 +1,19 @@
+# The spaces that each section of a page shows: a vertical cut crosses
+# storeys, so the cutting plane decides, with no storey step.
+#
+# Only volume spaces count. The other plan sheets also represent a bot:Space
+# and share the frame of the page, so without this a section would cut its
+# neighbouring sheets rather than the rooms.
+# The viewer replaces the VALUES row with the sheets of the page.
+PREFIX spot-q: <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX bot: <https://w3id.org/bot#>
+
+SELECT DISTINCT ?sheet ?space WHERE {
+  VALUES ?sheet { <urn:spatial-viewer:sheet> }
+  ?space a spot:VolumeSpace ; spot:represents ?referent .
+  ?referent a bot:Space .
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?space spot-q:intersects [ spot-q:target ?sheet ; spot-q:limit 500 ] .
+  }
+}

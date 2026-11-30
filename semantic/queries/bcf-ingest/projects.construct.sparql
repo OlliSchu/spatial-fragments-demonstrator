@@ -1,0 +1,21 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+
+# Projects and their extension schema link.
+#
+# The scheme concepts and the users travel in `extensions.construct.sparql`.
+CONSTRUCT {
+  ?project rdf:type bcfOWL:Project ;
+    dcterms:identifier ?projectId ;
+    dcterms:title ?name ;
+    bcfOWL:referenceSpace ?referenceSpace ;
+    bcfOWL:hasExtensionSchema ?extension .
+}
+WHERE {
+  ?project rdf:type bcfOWL:Project ;
+    dcterms:identifier ?projectId ;
+    dcterms:title ?name .
+  OPTIONAL { ?project bcfOWL:referenceSpace ?referenceSpace }
+  OPTIONAL { ?project bcfOWL:hasExtensionSchema ?extension }
+}

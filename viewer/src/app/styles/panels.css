@@ -1,0 +1,211 @@
+/* The side panels, their edge tabs, the outliner tree, and the viewport. */
+
+/* The panels stay in the grid as zero-width tracks. Taking them out with
+   `display: none` made the grid place the viewport into the first, empty
+   track. */
+.workspace.outliner-collapsed .outliner-panel,
+.workspace.inspector-collapsed .right-column {
+  min-width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border: 0;
+}
+/* A small arrow tab on the edge of each aside, in the viewport. The arrow
+   points the way the aside will move. */
+.aside-tab {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 52px;
+  margin-top: -26px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.aside-tab:hover {
+  color: var(--text);
+  border-color: var(--accent-blue);
+}
+.aside-tab svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  pointer-events: none;
+}
+.aside-tab-left {
+  left: 0;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+.aside-tab-right {
+  right: 0;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+.aside-tab-right svg {
+  transform: scaleX(-1);
+}
+.aside-tab[aria-expanded="false"] svg {
+  transform: scaleX(-1);
+}
+.aside-tab-right[aria-expanded="false"] svg {
+  transform: none;
+}
+.panel {
+  background: var(--surface);
+  border-color: var(--line);
+  overflow: auto;
+}
+.outliner-panel {
+  border-right: 1px solid var(--line);
+}
+.right-column {
+  display: grid;
+  grid-template-rows: minmax(180px, 32%) minmax(0, 1fr);
+  min-height: 0;
+}
+/* A document context hides the BCF panel, and the fixed track list above would
+   then cap the Inspector at a third of the column and leave the rest of it
+   blank. With one panel left it takes the whole height. */
+.right-column:has(> .bcf-panel[hidden]) {
+  grid-template-rows: 1fr;
+}
+.right-column .panel {
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.panel h2 {
+  margin: 0;
+  padding: 11px 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--line);
+}
+.panel h3 {
+  margin: 12px 0 8px;
+  font-size: 14px;
+}
+.inspector h3 {
+  margin: 0;
+  padding: 14px 14px 11px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.tree-row {
+  display: flex;
+  align-items: stretch;
+  min-width: 100%;
+  min-height: 31px;
+}
+.tree-row:nth-child(odd) {
+  background: var(--surface);
+}
+.tree-row:nth-child(even) {
+  background: var(--surface-raised);
+}
+.tree-row:hover {
+  background: var(--control);
+}
+.tree-row.selected {
+  background: var(--control);
+  box-shadow: inset 3px 0 var(--accent-blue);
+}
+.tree-root {
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+.tree-toggle,
+.tree-label,
+.topic {
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  background: transparent;
+}
+.tree-toggle {
+  flex: 0 0 27px;
+  width: 27px;
+  padding: 0;
+  color: var(--text-subtle);
+  text-align: center;
+  cursor: pointer;
+}
+.tree-toggle:disabled {
+  cursor: default;
+  visibility: hidden;
+}
+.tree-eye {
+  display: inline-flex;
+  flex: 0 0 27px;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-subtle);
+  background: transparent;
+}
+button.tree-eye {
+  cursor: pointer;
+  /* A touch drag down the eyes paints rows, so it must not scroll the tree. */
+  touch-action: none;
+}
+button.tree-eye:hover,
+button.tree-eye:focus-visible {
+  color: var(--text);
+}
+.tree-eye svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.tree-hidden .tree-label {
+  opacity: 0.45;
+}
+.tree-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 10px 6px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.topic:hover {
+  background: var(--control);
+}
+.viewport {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.warning {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 520px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-yellow);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface-raised) 91%, transparent);
+  color: var(--accent-yellow-text);
+}
+#bcf {
+  padding: 12px;
+}

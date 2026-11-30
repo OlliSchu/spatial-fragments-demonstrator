@@ -1,0 +1,29 @@
+PREFIX gom:  <https://w3id.org/gom#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX spot: <https://w3id.org/spot#>
+
+# One row per spatial event. Several rows can share one activity.
+# A registration is the generation of a space (prov:wasGeneratedBy on the
+# space). A placement is a reifier of a matrix statement.
+SELECT ?time ?activity ?label ?agent ?assertion ?resource ?predicate ?value
+WHERE {
+  {
+    ?assertion rdf:reifies ?statement ;
+               prov:wasGeneratedBy ?activity .
+    BIND(SUBJECT(?statement) AS ?resource)
+    BIND(PREDICATE(?statement) AS ?predicate)
+    BIND(OBJECT(?statement) AS ?value)
+    FILTER(?predicate = gom:hasTransformationMatrix)
+  } UNION {
+    ?resource prov:wasGeneratedBy ?activity ;
+              a ?value .
+    FILTER(STRSTARTS(STR(?value), STR(spot:)) && STRENDS(STR(?value), "Space"))
+    BIND(rdf:type AS ?predicate)
+  }
+  ?activity prov:endedAtTime ?time .
+  OPTIONAL { ?activity rdfs:label ?label }
+  OPTIONAL { ?activity prov:wasAssociatedWith ?agent }
+}
+ORDER BY ?time ?activity ?resource ?predicate

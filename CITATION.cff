@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite it with the metadata in this file."
+type: software
+title: "Spatial Fragments Demonstrator"
+abstract: >-
+  The demonstrator of the dissertation "Spatial Fragments" by Oliver Schulz.
+  It places documents, pictures, plans, and models in one spatial context with
+  SPOT, records who changed which statement and when with RDF 1.2 reifiers and
+  PROV-O, and connects the documentation to BCF-based issue management with
+  bcfOWL. The repository contains a graph gateway, a BCF service, a viewer, the
+  evaluations E1 to E3, and two test projects.
+authors:
+  - family-names: Schulz
+    given-names: Oliver
+    affiliation: "Design Computation, RWTH Aachen University"
+    orcid: "https://orcid.org/0000-0002-4722-4621"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/OlliSchu/spatial-fragments-demonstrator"
+keywords:
+  - SPOT
+  - SPARQL
+  - RDF 1.2
+  - provenance
+  - PROV-O
+  - BCF
+  - bcfOWL
+  - Linked Building Data
+references:
+  - type: software
+    title: "SPOT-Q: Spatial Queries over SPOT through SPARQL SERVICE"
+    authors:
+      - family-names: Schulz
+        given-names: Oliver
+    version: 0.3.0
+    doi: 10.5281/zenodo.24599119
+  - type: dataset
+    title: "Dataset Domhof 6, Aachen"
+    authors:
+      - family-names: Schulz
+        given-names: Oliver
+      - family-names: Mandalac
+        given-names: Vera Teodora
+      - family-names: Preisler
+        given-names: Noëmi
+    version: 1.0.0
+    doi: 10.5281/zenodo.24663057
+  - type: generic
+    title: "bcfOWL"
+    version: 1.0.0
+    repository-code: "https://github.com/Design-Computation-RWTH/bcfOWL"
+    authors:
+      - name: "Design Computation, RWTH Aachen University"
+  - type: generic
+    title: "bcf-shapes: SHACL Conformance Profile for bcfOWL 1.0.0"
+    version: 1.0.0
+    repository-code: "https://github.com/Design-Computation-RWTH/bcf-shapes"
+    authors:
+      - name: "Design Computation, RWTH Aachen University"
+  - type: generic
+    title: "SPOT: Space Types Ontology"
+    url: "https://w3id.org/spot"
+    repository-code: "https://github.com/Design-Computation-RWTH/spot"
+    authors:
+      - name: "Design Computation, RWTH Aachen University"

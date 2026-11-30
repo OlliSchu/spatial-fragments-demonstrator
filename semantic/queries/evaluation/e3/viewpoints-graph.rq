@@ -1,0 +1,35 @@
+# E3: the Viewpoints of one BCF Topic as the graph stores them.
+#
+# The E3 tab shows this graph next to the JSON of
+# `GET …/topics/{guid}/viewpoints`. The tab replaces the VALUES row with the
+# GUID of the Topic.
+#
+# The graph has the triples of each Viewpoint and of its camera, and the SPOT
+# space that places the camera. The camera of a picture is the SOSA
+# Observation of the picture.
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX spot:    <https://w3id.org/spot#>
+
+CONSTRUCT {
+  ?viewpoint ?predicate ?object .
+  ?camera ?cameraPredicate ?cameraObject .
+  ?pose spot:represents ?camera .
+}
+WHERE {
+  VALUES ?topicGuid { "d678e93b-6a64-4858-a18f-ca068af0b23e" }
+  ?topic a bcfOWL:Topic ;
+    dcterms:identifier ?topicGuid .
+  ?viewpoint a bcfOWL:Viewpoint ;
+    bcfOWL:hasTopic ?topic .
+  {
+    ?viewpoint ?predicate ?object .
+  } UNION {
+    ?viewpoint bcfOWL:hasPerspectiveCamera ?camera .
+    ?camera ?cameraPredicate ?cameraObject .
+  } UNION {
+    ?viewpoint bcfOWL:hasPerspectiveCamera ?camera .
+    ?pose spot:represents ?camera .
+  }
+}

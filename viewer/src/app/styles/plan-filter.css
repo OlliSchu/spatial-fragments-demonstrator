@@ -1,0 +1,111 @@
+/* The plan filter and the view presets of the Asset Space. */
+
+/* The plan filter: a dropdown over the viewport. The roles vary per
+   document, so a row of checkboxes would grow across the sheet it covers. */
+/* The trigger is a `.sheet-tool` like its neighbour; the element only has to
+   anchor the list that drops out of it. */
+.plan-filter {
+  position: relative;
+}
+.plan-filter > summary::-webkit-details-marker {
+  display: none;
+}
+.plan-filter[open] > summary {
+  border-color: var(--accent-blue);
+  color: var(--text);
+}
+/* Out of the flow, so opening the list cannot widen the strip and shift the
+   button beside it. */
+.plan-filter-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 210px;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(6px);
+}
+.plan-filter-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* The view presets of the Asset Space sit above the roles. */
+.plan-filter-heading {
+  margin: 2px 0 1px;
+  color: var(--text-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.plan-filter-rule {
+  width: 100%;
+  margin: 6px 0 4px;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.plan-filter-options label.plan-filter-switch {
+  margin-top: 4px;
+}
+.plan-filter-options label:has(input[type="radio"]:disabled) {
+  cursor: default;
+}
+.plan-filter-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+/* The control is offered because the context could carry content, but none
+   has been found yet — the list says so rather than opening onto nothing. */
+.plan-filter-empty {
+  margin: 0;
+  padding: 2px 0;
+  color: var(--text-subtle);
+  font-size: 12px;
+  white-space: nowrap;
+}
+/* A row the graph does not assert on this page: it comes from the asset
+   tree, projected onto the sheet, so it reads as secondary. */
+.tree-projected .tree-label {
+  color: var(--text-subtle);
+  font-style: italic;
+  cursor: default;
+} /* A space drawn on this page but asserted elsewhere: the Inspector says so
+   rather than pretending it has an appearance here. */
+.inspector-note {
+  margin: 0;
+  padding: 10px 14px 0;
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+.inspector-graph-link {
+  display: inline-block;
+  margin: 0 14px 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+.inspector-graph-link:hover {
+  background: var(--accent-text);
+}
+.inspector-jump {
+  margin: 0 14px 16px;
+  cursor: pointer;
+}
+.tree-projected .tree-label {
+  cursor: pointer;
+}

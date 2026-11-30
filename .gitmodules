@@ -1,0 +1,12 @@
+[submodule "vendor/spot-q"]
+	path = vendor/spot-q
+	url = https://github.com/OlliSchu/spot-q-demonstrator.git
+[submodule "vendor/bcfOWL"]
+	path = vendor/bcfOWL
+	url = https://github.com/Design-Computation-RWTH/bcfOWL.git
+[submodule "vendor/bcf-shapes"]
+	path = vendor/bcf-shapes
+	url = https://github.com/Design-Computation-RWTH/bcf-shapes.git
+[submodule "data/domhof-6/dataset"]
+	path = data/domhof-6/dataset
+	url = https://github.com/Design-Computation-RWTH/domhof-dataset.git

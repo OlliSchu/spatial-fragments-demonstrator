@@ -1,0 +1,949 @@
+@prefix domhof: <http://localhost:4000/scene/> .
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:4000/scene/spatial-history/agent/research_group_1> a prov:Organization, prov:Agent ;
+    rdfs:label "Research group 1" .
+
+<http://localhost:4000/scene/spatial-history/agent/architecture_office_1> a prov:Organization, prov:Agent ;
+    rdfs:label "Architecture office 1" .
+
+<http://localhost:4000/scene/spatial-history/agent/researcher_1> a prov:Person, prov:Agent ;
+    rdfs:label "Researcher 1" ;
+    prov:actedOnBehalfOf <http://localhost:4000/scene/spatial-history/agent/research_group_1> .
+
+<http://localhost:4000/scene/spatial-history/agent/researcher_2> a prov:Person, prov:Agent ;
+    rdfs:label "Researcher 2" ;
+    prov:actedOnBehalfOf <http://localhost:4000/scene/spatial-history/agent/research_group_1> .
+
+<http://localhost:4000/scene/spatial-history/agent/surveyor_1> a prov:Person, prov:Agent ;
+    rdfs:label "Surveyor 1" ;
+    prov:actedOnBehalfOf <http://localhost:4000/scene/spatial-history/agent/architecture_office_1> .
+
+<http://localhost:4000/scene/spatial-history/agent/architect_1> a prov:Person, prov:Agent ;
+    rdfs:label "Architect 1" ;
+    prov:actedOnBehalfOf <http://localhost:4000/scene/spatial-history/agent/architecture_office_1> .
+
+<http://localhost:4000/scene/spatial-history/activity/0001-building>
+    a prov:Activity ;
+    rdfs:label "AssetSpace of Domhof 6 and its storeys registered."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/researcher_1> ;
+    prov:endedAtTime "2025-11-18T08:30:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/assetspace-domhof-6_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/assetspace-domhof-6_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/assetspace-domhof-6_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/ref_building_domhof-6_domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/volumespace-0-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/ref_storey_01_0_eg_0_eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/appearance_volumespace-0-eg_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/ref_storey_02_1_og_1_og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/appearance_volumespace-1-og_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/ref_storey_03_2_dg_2_dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/appearance_volumespace-2-dg_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/volumespace-projekt-001> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/documentspace-projekt-001> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/documentspace-projekt-001_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/documentspace-projekt-001_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/documentspace-projekt-001_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/appearance_volumespace-projekt-001_in_documentspace-projekt-001> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+<http://localhost:4000/scene/appearance_volumespace-projekt-001_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> .
+
+<http://localhost:4000/scene/spatial-history/activity/0002-place-ifc-model>
+    a prov:Activity ;
+    rdfs:label "IFC model projekt-001 moved from its own coordinates into the AssetSpace."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/researcher_1> ;
+    prov:endedAtTime "2025-11-20T10:00:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_volumespace-projekt-001_in_assetspace-domhof-6>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_volumespace-projekt-001_in_assetspace-domhof-6> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0001-building> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0002-place-ifc-model> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_volumespace-projekt-001_in_assetspace-domhof-6>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_volumespace-projekt-001_in_assetspace-domhof-6> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-53.732208,12.44071,-2.268664,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0002-place-ifc-model> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_volumespace-projekt-001_in_assetspace-domhof-6> .
+
+<http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102>
+    a prov:Activity ;
+    rdfs:label "Survey plans HB_096 to HB_102 placed."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/researcher_1> ;
+    prov:endedAtTime "2025-12-02T09:15:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/documentspace-hb-096> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-096_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-096_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-096_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-097> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-097_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-097_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-097_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-098> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-098_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-098_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-098_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-099> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-099_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-099_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-099_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-101> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-101_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-101_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-101_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-102> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-102_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-102_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/documentspace-hb-102_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/horizontalareaspace-hb-096_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-096_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-096_2_in_documentspace-hb-096_via_horizontalareaspace-hb-096> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/horizontalareaspace-hb-097_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-097_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-097_2_in_documentspace-hb-097_via_horizontalareaspace-hb-097> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/horizontalareaspace-hb-098_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-098_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-098_2_in_documentspace-hb-098_via_horizontalareaspace-hb-098> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/horizontalareaspace-hb-099_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-099_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-099_2_in_documentspace-hb-099_via_horizontalareaspace-hb-099> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/horizontalareaspace-hb-101_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-101_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-101_2_in_documentspace-hb-101_via_horizontalareaspace-hb-101> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/horizontalareaspace-hb-102_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-102_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-102_2_in_documentspace-hb-102_via_horizontalareaspace-hb-102> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0003-plans-hb-096-102> .
+
+<http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030>
+    a prov:Activity ;
+    rdfs:label "Plan GC_030 with its floor plans, elevation and section, and plans HB_028 to HB_030 placed."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/researcher_1> ;
+    prov:endedAtTime "2026-02-10T10:00:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/documentspace-gc-030> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-gc-030_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-gc-030_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-gc-030_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-028> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-028_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-028_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-028_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-029> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-029_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-029_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-029_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-030> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-030_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-030_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/documentspace-hb-030_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/horizontalareaspace-gc-030-dachgeschoss_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/horizontalareaspace-gc-030-obergeschoss_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-obergeschoss_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-obergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-obergeschoss> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/horizontalareaspace-gc-030-untergeschoss_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-untergeschoss_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-untergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-untergeschoss> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/horizontalareaspace-hb-028_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-028_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-028_2_in_documentspace-hb-028_via_horizontalareaspace-hb-028> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/horizontalareaspace-hb-029_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-029_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-029_2_in_documentspace-hb-029_via_horizontalareaspace-hb-029> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/verticalareaspace-gc-030-domhof-ansicht_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_verticalareaspace-gc-030-domhof-ansicht_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_verticalareaspace-gc-030-domhof-ansicht_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-domhof-ansicht> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/verticalareaspace-gc-030-querschnitt_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_verticalareaspace-gc-030-querschnitt_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_verticalareaspace-gc-030-querschnitt_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-querschnitt> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/verticalareaspace-hb-030_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-030_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-030_2_in_documentspace-hb-030_via_verticalareaspace-hb-030> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> .
+
+<http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030>
+    a prov:Activity ;
+    rdfs:label "Placements of the GC_030 Obergeschoss, Untergeschoss, elevation and section corrected."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/researcher_1> ;
+    prov:endedAtTime "2026-02-12T13:20:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_horizontalareaspace-gc-030-obergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-obergeschoss>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-obergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-obergeschoss> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_horizontalareaspace-gc-030-obergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-obergeschoss>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-obergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-obergeschoss> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,7446.493164,-1922.566284,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_horizontalareaspace-gc-030-obergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-obergeschoss> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_horizontalareaspace-gc-030-untergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-untergeschoss>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-untergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-untergeschoss> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_horizontalareaspace-gc-030-untergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-untergeschoss>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-untergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-untergeschoss> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,2611.48877,-1756.442017,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_horizontalareaspace-gc-030-untergeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-untergeschoss> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_verticalareaspace-gc-030-domhof-ansicht_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-domhof-ansicht>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_verticalareaspace-gc-030-domhof-ansicht_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-domhof-ansicht> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_verticalareaspace-gc-030-domhof-ansicht_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-domhof-ansicht>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_verticalareaspace-gc-030-domhof-ansicht_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-domhof-ansicht> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,5012.239258,-4533.144531,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_verticalareaspace-gc-030-domhof-ansicht_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-domhof-ansicht> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_verticalareaspace-gc-030-querschnitt_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-querschnitt>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_verticalareaspace-gc-030-querschnitt_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-querschnitt> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0004-plans-gc-030> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_verticalareaspace-gc-030-querschnitt_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-querschnitt>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_verticalareaspace-gc-030-querschnitt_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-querschnitt> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,11542.185547,-4625.897949,0,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0005-correct-gc-030> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_verticalareaspace-gc-030-querschnitt_2_in_documentspace-gc-030_via_verticalareaspace-gc-030-querschnitt> .
+
+<http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1>
+    a prov:Activity ;
+    rdfs:label "Pictures 1, 2, 4 and 5 of the first site visit placed."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/surveyor_1> ;
+    prov:endedAtTime "2026-02-24T10:30:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/pointspace-picture-5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> .
+<http://localhost:4000/scene/appearance_pointspace-picture-5_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> .
+<http://localhost:4000/scene/pointspace-picture-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> .
+<http://localhost:4000/scene/appearance_pointspace-picture-2_in_horizontalareaspace-gc-030-dachgeschoss_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> .
+<http://localhost:4000/scene/pointspace-picture-4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> .
+<http://localhost:4000/scene/appearance_pointspace-picture-4_in_volumespace-0-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> .
+<http://localhost:4000/scene/pointspace-picture-1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> .
+<http://localhost:4000/scene/appearance_pointspace-picture-1_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> .
+
+<http://localhost:4000/scene/spatial-history/activity/0007-place-gc-030-dachgeschoss>
+    a prov:Activity ;
+    rdfs:label "GC_030 Dachgeschoss placed in the building."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/researcher_1> ;
+    prov:endedAtTime "2026-02-25T09:40:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-dachgeschoss_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0007-place-gc-030-dachgeschoss> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-dachgeschoss_2_in_documentspace-gc-030_via_horizontalareaspace-gc-030-dachgeschoss> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0007-place-gc-030-dachgeschoss> .
+
+<http://localhost:4000/scene/spatial-history/assertion/link-appearance_horizontalareaspace-gc-030-dachgeschoss_2_in_assetspace-domhof-6>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/horizontalareaspace-gc-030-dachgeschoss_2> spot:hasAppearance <http://localhost:4000/scene/appearance_horizontalareaspace-gc-030-dachgeschoss_2_in_assetspace-domhof-6> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0007-place-gc-030-dachgeschoss> .
+
+<http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1>
+    a prov:Activity ;
+    rdfs:label "Placements of pictures 1, 2, 4 and 5 corrected."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/surveyor_1> ;
+    prov:endedAtTime "2026-02-26T14:05:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_pointspace-picture-1_in_volumespace-2-dg>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_pointspace-picture-1_in_volumespace-2-dg> gom:hasTransformationMatrix "[0,0.998882,0.047282,0,-0.050619,-0.047222,0.997601,0,0.998718,-0.002393,0.050562,0,3.891948,0.944838,-0.491311,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_pointspace-picture-1_in_volumespace-2-dg>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_pointspace-picture-1_in_volumespace-2-dg> gom:hasTransformationMatrix "[0,0.998882,0.047282,0,-0.050619,-0.047222,0.997601,0,0.998718,-0.002393,0.050562,0,3.112645,0.604255,-0.688863,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_pointspace-picture-1_in_volumespace-2-dg> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_pointspace-picture-2_in_horizontalareaspace-gc-030-dachgeschoss_2>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_pointspace-picture-2_in_horizontalareaspace-gc-030-dachgeschoss_2> gom:hasTransformationMatrix "[-0.524583,151.848923,7.168624,0,-18.741997,-7.178589,150.688293,0,150.858276,-0.36382,18.745798,0,-106.456408,283.016239,25.698065,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_pointspace-picture-2_in_horizontalareaspace-gc-030-dachgeschoss_2>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_pointspace-picture-2_in_horizontalareaspace-gc-030-dachgeschoss_2> gom:hasTransformationMatrix "[-0.524583,151.848923,7.168624,0,-18.741997,-7.178589,150.688293,0,150.858276,-0.36382,18.745798,0,-106.606956,282.915802,25.698065,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_pointspace-picture-2_in_horizontalareaspace-gc-030-dachgeschoss_2> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_pointspace-picture-4_in_volumespace-0-eg>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_pointspace-picture-4_in_volumespace-0-eg> gom:hasTransformationMatrix "[-0.97716,0.205029,-0.055882,0,-0.083403,-0.128145,0.988243,0,0.195457,0.970331,0.142317,0,3.416745,2.204334,0.462126,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_pointspace-picture-4_in_volumespace-0-eg>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_pointspace-picture-4_in_volumespace-0-eg> gom:hasTransformationMatrix "[-0.97716,0.205029,-0.055882,0,-0.083403,-0.128145,0.988243,0,0.195457,0.970331,0.142317,0,2.637442,1.863751,0.293578,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_pointspace-picture-4_in_volumespace-0-eg> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_pointspace-picture-5_in_assetspace-domhof-6>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_pointspace-picture-5_in_assetspace-domhof-6> gom:hasTransformationMatrix "[0.999837,-0.006953,-0.016688,0,0.015264,-0.169911,0.985341,0,-0.009686,-0.985435,-0.169777,0,3.416745,-8.551437,-2.643342,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0006-site-visit-1> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1> .
+
+<http://localhost:4000/scene/spatial-history/assertion/placement-final-appearance_pointspace-picture-5_in_assetspace-domhof-6>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_pointspace-picture-5_in_assetspace-domhof-6> gom:hasTransformationMatrix "[0.999837,-0.006953,-0.016688,0,0.015264,-0.169911,0.985341,0,-0.009686,-0.985435,-0.169777,0,2.637442,-8.89202,-3.156943,1]"^^gom:columnMajorArray )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0008-correct-site-visit-1> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/placement-initial-appearance_pointspace-picture-5_in_assetspace-domhof-6> .
+
+<http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033>
+    a prov:Activity ;
+    rdfs:label "Detail sheets HB_033-00 to HB_033-10 placed."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/researcher_2> ;
+    prov:endedAtTime "2026-04-14T08:45:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/documentspace-hb-033-00> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-00_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-00_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-00_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-01_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-01_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-01_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-02_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-02_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-02_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-03_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-03_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-03_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-04> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-04_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-04_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-04_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-06> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-06_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-06_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-06_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-07> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-07_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-07_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-07_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-09> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-09_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-09_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-09_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-10_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-10_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/documentspace-hb-033-10_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-00-06_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-00-06_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-00-06_2_in_documentspace-hb-033-00_via_horizontalareaspace-hb-033-00-06> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-00-09_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-00-09_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-00-09_2_in_documentspace-hb-033-00_via_horizontalareaspace-hb-033-00-09> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-00-10_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-00-10_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-00-10_2_in_documentspace-hb-033-00_via_horizontalareaspace-hb-033-00-10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-01-06_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-01-06_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-01-06_2_in_documentspace-hb-033-01_via_horizontalareaspace-hb-033-01-06> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-01-09_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-01-09_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-01-09_2_in_documentspace-hb-033-01_via_horizontalareaspace-hb-033-01-09> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-01-10_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-01-10_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-01-10_2_in_documentspace-hb-033-01_via_horizontalareaspace-hb-033-01-10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-02-07_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-02-07_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-02-07_2_in_documentspace-hb-033-02_via_horizontalareaspace-hb-033-02-07> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-02-08_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-02-08_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-02-08_2_in_documentspace-hb-033-02_via_horizontalareaspace-hb-033-02-08> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-02-09_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-02-09_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-02-09_2_in_documentspace-hb-033-02_via_horizontalareaspace-hb-033-02-09> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-03-01_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-03-01_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-03-01_2_in_documentspace-hb-033-03_via_horizontalareaspace-hb-033-03-01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-06-01_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-06-01_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-06-01_2_in_documentspace-hb-033-06_via_horizontalareaspace-hb-033-06-01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-06-02_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-06-02_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-06-02_2_in_documentspace-hb-033-06_via_horizontalareaspace-hb-033-06-02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-07-03_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-07-03_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-07-03_2_in_documentspace-hb-033-07_via_horizontalareaspace-hb-033-07-03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/horizontalareaspace-hb-033-07-04_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-07-04_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-hb-033-07-04_2_in_documentspace-hb-033-07_via_horizontalareaspace-hb-033-07-04> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-00-01_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-01_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-01_2_in_documentspace-hb-033-00_via_verticalareaspace-hb-033-00-01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-00-02_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-02_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-02_2_in_documentspace-hb-033-00_via_verticalareaspace-hb-033-00-02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-00-03_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-03_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-03_2_in_documentspace-hb-033-00_via_verticalareaspace-hb-033-00-03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-00-05_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-05_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-05_2_in_documentspace-hb-033-00_via_verticalareaspace-hb-033-00-05> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-00-07_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-07_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-07_2_in_documentspace-hb-033-00_via_verticalareaspace-hb-033-00-07> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-00-08_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-08_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-00-08_2_in_documentspace-hb-033-00_via_verticalareaspace-hb-033-00-08> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-01-01_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-01_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-01_2_in_documentspace-hb-033-01_via_verticalareaspace-hb-033-01-01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-01-02_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-02_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-02_2_in_documentspace-hb-033-01_via_verticalareaspace-hb-033-01-02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-01-03_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-03_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-03_2_in_documentspace-hb-033-01_via_verticalareaspace-hb-033-01-03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-01-04_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-04_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-04_2_in_documentspace-hb-033-01_via_verticalareaspace-hb-033-01-04> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-01-05_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-05_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-05_2_in_documentspace-hb-033-01_via_verticalareaspace-hb-033-01-05> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-01-07_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-07_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-07_2_in_documentspace-hb-033-01_via_verticalareaspace-hb-033-01-07> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-01-08_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-08_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-01-08_2_in_documentspace-hb-033-01_via_verticalareaspace-hb-033-01-08> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-02-01_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-01_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-01_2_in_documentspace-hb-033-02_via_verticalareaspace-hb-033-02-01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-02-02_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-02_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-02_2_in_documentspace-hb-033-02_via_verticalareaspace-hb-033-02-02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-02-03_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-03_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-03_2_in_documentspace-hb-033-02_via_verticalareaspace-hb-033-02-03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-02-04_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-04_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-04_2_in_documentspace-hb-033-02_via_verticalareaspace-hb-033-02-04> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-02-05_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-05_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-05_2_in_documentspace-hb-033-02_via_verticalareaspace-hb-033-02-05> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-02-06_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-06_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-06_2_in_documentspace-hb-033-02_via_verticalareaspace-hb-033-02-06> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-02-10_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-10_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-02-10_2_in_documentspace-hb-033-02_via_verticalareaspace-hb-033-02-10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-03-02_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-03-02_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-03-02_2_in_documentspace-hb-033-03_via_verticalareaspace-hb-033-03-02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-03-03_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-03-03_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-03-03_2_in_documentspace-hb-033-03_via_verticalareaspace-hb-033-03-03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-04-01_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-01_2_in_assetspace-domhof-6_occ-1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-01_2_in_documentspace-hb-033-04_via_verticalareaspace-hb-033-04-01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-01_2_in_assetspace-domhof-6_occ-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-01_2_in_assetspace-domhof-6_occ-3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-01_2_in_assetspace-domhof-6_occ-4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-01_2_in_assetspace-domhof-6_occ-5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-01_2_in_assetspace-domhof-6_occ-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-04-02_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-02_2_in_assetspace-domhof-6_occ-1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-02_2_in_documentspace-hb-033-04_via_verticalareaspace-hb-033-04-02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-02_2_in_assetspace-domhof-6_occ-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-02_2_in_assetspace-domhof-6_occ-3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-02_2_in_assetspace-domhof-6_occ-4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-02_2_in_assetspace-domhof-6_occ-5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-02_2_in_assetspace-domhof-6_occ-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-04-03_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-03_2_in_assetspace-domhof-6_occ-1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-03_2_in_documentspace-hb-033-04_via_verticalareaspace-hb-033-04-03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-03_2_in_assetspace-domhof-6_occ-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-03_2_in_assetspace-domhof-6_occ-3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-03_2_in_assetspace-domhof-6_occ-4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-03_2_in_assetspace-domhof-6_occ-5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-03_2_in_assetspace-domhof-6_occ-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-04-04_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-04_2_in_assetspace-domhof-6_occ-1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-04_2_in_documentspace-hb-033-04_via_verticalareaspace-hb-033-04-04> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-04_2_in_assetspace-domhof-6_occ-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-04_2_in_assetspace-domhof-6_occ-3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-04_2_in_assetspace-domhof-6_occ-4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-04_2_in_assetspace-domhof-6_occ-5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-04_2_in_assetspace-domhof-6_occ-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-04-05_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-05_2_in_assetspace-domhof-6_occ-1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-05_2_in_documentspace-hb-033-04_via_verticalareaspace-hb-033-04-05> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-05_2_in_assetspace-domhof-6_occ-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-05_2_in_assetspace-domhof-6_occ-3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-05_2_in_assetspace-domhof-6_occ-4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-05_2_in_assetspace-domhof-6_occ-5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-04-05_2_in_assetspace-domhof-6_occ-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-07-01_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-07-01_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-07-01_2_in_documentspace-hb-033-07_via_verticalareaspace-hb-033-07-01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-07-02_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-07-02_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-07-02_2_in_documentspace-hb-033-07_via_verticalareaspace-hb-033-07-02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-09_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-09_2_in_assetspace-domhof-6_occ-1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-09_2_in_documentspace-hb-033-09_via_verticalareaspace-hb-033-09> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-09_2_in_assetspace-domhof-6_occ-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-09_2_in_assetspace-domhof-6_occ-3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-09_2_in_assetspace-domhof-6_occ-4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-09_2_in_assetspace-domhof-6_occ-5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-09_2_in_assetspace-domhof-6_occ-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/verticalareaspace-hb-033-10_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-10_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+<http://localhost:4000/scene/appearance_verticalareaspace-hb-033-10_2_in_documentspace-hb-033-10_via_verticalareaspace-hb-033-10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0009-details-hb-033> .
+
+<http://localhost:4000/scene/spatial-history/activity/0011-entwurf>
+    a prov:Activity ;
+    rdfs:label "Design plans of the EG, OG and DG (demolition and conversion) placed."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/architect_1> ;
+    prov:endedAtTime "2026-06-09T09:00:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-abbruch> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-abbruch_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-abbruch_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-abbruch_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-umbau> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-umbau_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-umbau_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-umbau_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-eg_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-eg_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-eg_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-abbruch> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-abbruch_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-abbruch_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-abbruch_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-umbau> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-umbau_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-umbau_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-umbau_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/horizontalareaspace-domhof-6-entwurf-dg-abbruch_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-dg-abbruch_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-dg-abbruch_2_in_documentspace-domhof-6-entwurf-dg-abbruch_via_horizontalareaspace-domhof-6-entwurf-dg-abbruch> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-dg-umbau_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-dg-umbau_2_in_documentspace-domhof-6-entwurf-dg-umbau_via_horizontalareaspace-domhof-6-entwurf-dg-umbau> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-eg_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-eg_2_in_documentspace-domhof-6-entwurf-eg_via_horizontalareaspace-domhof-6-entwurf-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/horizontalareaspace-domhof-6-entwurf-og-abbruch_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-og-abbruch_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-og-abbruch_2_in_documentspace-domhof-6-entwurf-og-abbruch_via_horizontalareaspace-domhof-6-entwurf-og-abbruch> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-og-umbau_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-og-umbau_2_in_documentspace-domhof-6-entwurf-og-umbau_via_horizontalareaspace-domhof-6-entwurf-og-umbau> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0011-entwurf> .
+
+<http://localhost:4000/scene/spatial-history/activity/0012-rooms>
+    a prov:Activity ;
+    rdfs:label "Rooms of the EG, OG and DG modelled from the design plans."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/architect_1> ;
+    prov:endedAtTime "2026-06-23T11:30:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/volumespace-0-flur> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_0-flur_0-flur> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-0-flur_in_volumespace-0-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-0-heizung> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_0-heizung_0-heizung> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-0-heizung_in_volumespace-0-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-0-magazin> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_0-magazin_0-magazin> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-0-magazin_in_volumespace-0-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-0-pumpenraum> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_0-pumpenraum_0-pumpenraum> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-0-pumpenraum_in_volumespace-0-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-0-vorraete> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_0-vorraete_0-vorraete> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-0-vorraete_in_volumespace-0-eg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-buero> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_1-buero_1-buero> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-buero_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-essraum> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_1-essraum_1-essraum> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-essraum_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-flur> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_volumespace-1-flur> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-flur_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-flur_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-flur_2_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-haushaelterin> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_1-haushaelterin_1-haushaelterin> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-haushaelterin_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-kueche> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_1-kueche_1-kueche> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-kueche_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-wc> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_1-wc_1-wc> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-wc_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-wohnraum> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_1-wohnraum_1-wohnraum> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-wohnraum_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-1-zimmer> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_1-zimmer_1-zimmer> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-1-zimmer_in_volumespace-1-og> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-2-bad-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_2-bad-2_2-bad-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-2-bad-2_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-2-bad> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_2-bad_2-bad> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-2-bad_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-2-boden> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_2-boden_2-boden> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-2-boden_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-2-flur> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_volumespace-2-flur> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-2-flur_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-2-flur_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-2-flur_2_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-2-fremdenzimmer> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_2-fremdenzimmer_2-fremdenzimmer> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-2-fremdenzimmer_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-2-schlafzimmer> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_2-schlafzimmer_2-schlafzimmer> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-2-schlafzimmer_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/volumespace-2-zimmer> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/ref_space_2-zimmer_2-zimmer> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+<http://localhost:4000/scene/appearance_volumespace-2-zimmer_in_volumespace-2-dg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0012-rooms> .
+
+<http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert>
+    a prov:Activity ;
+    rdfs:label "Numbered design plans of the EG, OG and DG placed; each represents its storey."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/architect_1> ;
+    prov:endedAtTime "2026-09-15T08:30:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-abbruch-nummeriert> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-abbruch-nummeriert_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-abbruch-nummeriert_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-dg-abbruch-nummeriert_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-eg-nummeriert> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-eg-nummeriert_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-eg-nummeriert_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-eg-nummeriert_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-abbruch-nummeriert> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-abbruch-nummeriert_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-abbruch-nummeriert_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/documentspace-domhof-6-entwurf-og-abbruch-nummeriert_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2_in_documentspace-domhof-6-entwurf-dg-abbruch-nummeriert_via_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2_in_documentspace-domhof-6-entwurf-eg-nummeriert_via_horizontalareaspace-domhof-6-entwurf-eg-nummeriert> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2_in_assetspace-domhof-6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+<http://localhost:4000/scene/appearance_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2_in_documentspace-domhof-6-entwurf-og-abbruch-nummeriert_via_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0013-entwurf-nummeriert> .
+
+<http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg>
+    a prov:Activity ;
+    rdfs:label "Site pictures EG1 to EG10 placed on the numbered EG plan."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/surveyor_1> ;
+    prov:endedAtTime "2026-09-29T09:10:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/pointspace-picture-eg10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg10_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg1_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg2_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg3_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg4_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg5_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg6_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg7> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg7_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg8> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg8_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/pointspace-picture-eg9> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-eg9_in_horizontalareaspace-domhof-6-entwurf-eg-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0014-pictures-eg> .
+
+<http://localhost:4000/scene/spatial-history/activity/0015-pictures-og>
+    a prov:Activity ;
+    rdfs:label "Site pictures OG1 to OG17 placed on the numbered OG plan."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/surveyor_1> ;
+    prov:endedAtTime "2026-09-30T09:20:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/pointspace-picture-og10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og10_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og11> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og11_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og12> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og12_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og13> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og13_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og14> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og14_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og15> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og15_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og16> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og16_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og17> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og17_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og1_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og2_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og3_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og4_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og5_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og6_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og7> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og7_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og8> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og8_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/pointspace-picture-og9> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+<http://localhost:4000/scene/appearance_pointspace-picture-og9_in_horizontalareaspace-domhof-6-entwurf-og-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0015-pictures-og> .
+
+<http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg>
+    a prov:Activity ;
+    rdfs:label "Site pictures DG1 to DG16 placed on the numbered DG plan."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/surveyor_1> ;
+    prov:endedAtTime "2026-10-01T09:05:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/pointspace-picture-dg10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg10_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg11> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg11_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg12> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg12_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg13> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg13_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg14> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg14_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg15> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg15_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg16> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg16_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg1_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg2_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg3> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg3_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg4> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg4_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg5> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg5_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg6> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg6_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg7> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg7_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg8> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg8_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/pointspace-picture-dg9> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+<http://localhost:4000/scene/appearance_pointspace-picture-dg9_in_horizontalareaspace-domhof-6-entwurf-dg-abbruch-nummeriert_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0016-pictures-dg> .
+
+<http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3>
+    a prov:Activity ;
+    rdfs:label "Pictures and damages of the third site visit placed on the conversion plans; the crack at the front left of the Boden of the DG placed by SPOT-AM."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/surveyor_1> ;
+    prov:endedAtTime "2026-10-30T09:32:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/pointspace-picture-visit3-dg01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg01_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg02_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg03_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg04> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg04_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg05> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg05_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg06> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg06_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg07> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg07_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg08> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg08_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg09> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg09_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg10_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg11> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg11_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg12> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg12_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg13> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg13_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg14> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg14_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg15> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg15_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg16> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg16_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg17> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg17_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg18> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg18_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg19> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg19_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg20> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg20_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg21> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg21_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg22> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg22_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-dg23> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-dg23_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-buero-hinten-links> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/ref_damage_pointspace-damage-visit3-riss-buero-hinten-links> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-buero-hinten-links_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-wasserschaden-gaube> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/ref_damage_pointspace-damage-visit3-wasserschaden-gaube> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-wasserschaden-gaube_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg03_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg04> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg04_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg05> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg05_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg06> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg06_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg07> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg07_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg08> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg08_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg09> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg09_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg10_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg11> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg11_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-eg12> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-eg12_in_horizontalareaspace-domhof-6-entwurf-eg_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og01> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og01_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og02> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og02_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og03> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og03_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og04> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og04_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og05> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og05_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og06> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og06_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og07> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og07_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og08> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og08_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og09> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og09_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og10> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og10_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og11> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og11_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og12> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og12_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og13> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og13_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og14> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og14_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og15> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og15_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og16> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og16_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-picture-visit3-og17> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-picture-visit3-og17_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/ref_damage_pointspace-damage-visit3-riss-treppenhaus> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-hinten-links> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-hinten-links_x_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-hinten-links_y_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-hinten-links_z_axis> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-hinten-links_x_min_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-hinten-links_x_max_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-hinten-links_y_min_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-hinten-links_y_max_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/ref_damage_pointspace-damage-visit3-riss-hinten-links> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-hinten-links_in_volumespace-2-boden> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-hinten-links_in_volumespace-2-boden_AM_X> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-hinten-links_in_volumespace-2-boden_AM_Y> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-hinten-links_in_volumespace-2-boden_AM_Z> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-hinten-links_in_volumespace-2-boden_BPM_X_MIN> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-hinten-links_in_volumespace-2-boden_BPM_X_MAX> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-hinten-links_in_volumespace-2-boden_BPM_Y_MIN> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-hinten-links_in_volumespace-2-boden_BPM_Y_MAX> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_x_min_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_x_max_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_y_min_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_y_max_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_z_min_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus_z_max_boundary_point> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_AM_X> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_AM_Y> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_AM_Z> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_BPM_X_MIN> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_BPM_X_MAX> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_BPM_Y_MIN> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_BPM_Y_MAX> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_BPM_Z_MIN> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1_BPM_Z_MAX> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> .
+
+<http://localhost:4000/scene/spatial-history/assertion/link-appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus> spot:hasAppearance <http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0017-site-visit-3> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0018-place-riss-treppenhaus> .
+
+<http://localhost:4000/scene/spatial-history/activity/0018-place-riss-treppenhaus>
+    a prov:Activity ;
+    rdfs:label "Crack in the staircase placed at the wall on the conversion plan of the DG."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/researcher_1> ;
+    prov:endedAtTime "2026-11-03T10:15:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2_state-2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0018-place-riss-treppenhaus> .
+
+<http://localhost:4000/scene/spatial-history/assertion/link-appearance_pointspace-damage-visit3-riss-treppenhaus_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2_state-2>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus> spot:hasAppearance <http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2_state-2> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0018-place-riss-treppenhaus> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/spatial-history/activity/0019-correct-riss-treppenhaus> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/link-appearance_pointspace-damage-visit3-riss-treppenhaus_in_volumespace-1-flur_state-1> .
+
+<http://localhost:4000/scene/spatial-history/activity/0019-correct-riss-treppenhaus>
+    a prov:Activity ;
+    rdfs:label "Crack in the staircase moved one storey down, onto the conversion plan of the OG."@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/spatial-history/agent/surveyor_1> ;
+    prov:endedAtTime "2026-11-05T14:00:00Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0019-correct-riss-treppenhaus> .
+
+<http://localhost:4000/scene/spatial-history/assertion/link-appearance_pointspace-damage-visit3-riss-treppenhaus_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/pointspace-damage-visit3-riss-treppenhaus> spot:hasAppearance <http://localhost:4000/scene/appearance_pointspace-damage-visit3-riss-treppenhaus_in_horizontalareaspace-domhof-6-entwurf-og-umbau_2> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/0019-correct-riss-treppenhaus> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/spatial-history/assertion/link-appearance_pointspace-damage-visit3-riss-treppenhaus_in_horizontalareaspace-domhof-6-entwurf-dg-umbau_2_state-2> .

@@ -1,0 +1,35 @@
+# E3: one BCF Topic as the graph stores it.
+#
+# The E3 tab shows this graph next to the JSON of `GET …/topics/{guid}` and
+# `GET …/topics/{guid}/events`. The tab replaces the VALUES row with the GUID
+# of the Topic.
+#
+# The graph has the triples of the Topic, the reifiers of these triples, and
+# the activities that generated or invalidated a reifier. The BCF service
+# derives the JSON of the Topic and its events from these triples.
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+CONSTRUCT {
+  ?topic ?predicate ?object .
+  ?reifier ?reifierPredicate ?reifierObject .
+  ?activity ?activityPredicate ?activityObject .
+}
+WHERE {
+  VALUES ?topicGuid { "d678e93b-6a64-4858-a18f-ca068af0b23e" }
+  ?topic a bcfOWL:Topic ;
+    dcterms:identifier ?topicGuid .
+  {
+    ?topic ?predicate ?object .
+  } UNION {
+    ?reifier rdf:reifies <<( ?topic ?statedPredicate ?statedObject )>> ;
+      ?reifierPredicate ?reifierObject .
+  } UNION {
+    ?reifier rdf:reifies <<( ?topic ?statedPredicate ?statedObject )>> ;
+      prov:wasGeneratedBy|prov:wasInvalidatedBy ?activity .
+    ?activity ?activityPredicate ?activityObject .
+  }
+}

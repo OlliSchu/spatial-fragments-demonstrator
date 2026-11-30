@@ -1,0 +1,15 @@
+# Your query: Write a SELECT or an ASK query.
+#
+# The viewer shows every space in the results, and every space that
+# represents a resource in the results. A SERVICE clause with
+# <http://localhost:4001/fs/spot-q> calls the SPOT-Q satellite.
+
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?space ?resource ?label WHERE {
+  ?space spot:represents ?resource .
+  ?resource a sosa:Observation .
+  OPTIONAL { ?space rdfs:label ?label }
+}

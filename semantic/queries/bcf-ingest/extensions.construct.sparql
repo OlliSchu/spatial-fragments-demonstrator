@@ -1,0 +1,55 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+# The extension schemes of a project, the concepts inside them, and the users.
+#
+# One UNION branch per scheme kind. Each branch names its own scheme variable,
+# so no branch shares an intermediate result with another.
+CONSTRUCT {
+  ?extension bcfOWL:hasTypeScheme ?typeScheme ;
+    bcfOWL:hasStatusScheme ?statusScheme ;
+    bcfOWL:hasLabelScheme ?labelScheme ;
+    bcfOWL:hasPriorityScheme ?priorityScheme ;
+    bcfOWL:hasStageScheme ?stageScheme ;
+    bcfOWL:hasUser ?user .
+  ?user dcterms:identifier ?userId ; foaf:name ?userName .
+  ?typeConcept skos:inScheme ?typeScheme ; skos:prefLabel ?typeLabel .
+  ?statusConcept skos:inScheme ?statusScheme ; skos:prefLabel ?statusLabel .
+  ?labelConcept skos:inScheme ?labelScheme ; skos:prefLabel ?labelLabel .
+  ?priorityConcept skos:inScheme ?priorityScheme ; skos:prefLabel ?priorityLabel .
+  ?stageConcept skos:inScheme ?stageScheme ; skos:prefLabel ?stageLabel .
+}
+WHERE {
+  {
+    ?extension bcfOWL:hasTypeScheme ?typeScheme .
+    ?typeConcept skos:inScheme ?typeScheme ; skos:prefLabel ?typeLabel .
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasStatusScheme ?statusScheme .
+    ?statusConcept skos:inScheme ?statusScheme ; skos:prefLabel ?statusLabel .
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasLabelScheme ?labelScheme .
+    ?labelConcept skos:inScheme ?labelScheme ; skos:prefLabel ?labelLabel .
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasPriorityScheme ?priorityScheme .
+    ?priorityConcept skos:inScheme ?priorityScheme ; skos:prefLabel ?priorityLabel .
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasStageScheme ?stageScheme .
+    ?stageConcept skos:inScheme ?stageScheme ; skos:prefLabel ?stageLabel .
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasUser ?user .
+    OPTIONAL { ?user dcterms:identifier ?userId }
+    OPTIONAL { ?user foaf:name ?userName }
+  }
+}

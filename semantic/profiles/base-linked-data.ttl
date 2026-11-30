@@ -1,0 +1,98 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prof:    <http://www.w3.org/ns/dx/prof/> .
+@prefix role:    <http://www.w3.org/ns/dx/prof/role/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix :        <profiles/> .
+
+#################################################################
+#  Base Linked Data profile
+#
+#  The conventions that hold for every resource this deployment serves,
+#  independent of the domain vocabulary. A consumer that reads only this
+#  profile can dereference identifiers and interpret the graph structure
+#  correctly, but cannot interpret BCF or spatial meaning.
+#
+#  IRIs are deployment-relative. The gateway resolves them against
+#  PUBLIC_BASE_IRI when it serves the profile, so every identifier below
+#  dereferences on the running deployment.
+#################################################################
+
+:base-linked-data
+        a               prof:Profile ;
+        dcterms:title   "Spatial Fragments Demonstrator base Linked Data profile"@en ;
+        dcterms:description """The identity, dereferencing, and graph conventions of this
+deployment. Every dataset served here conforms to this profile. It does not
+constrain domain vocabulary; see the BCF interchange and spatial profiles for
+that."""@en ;
+        dcterms:issued  "2026-07-31"^^xsd:date ;
+        prof:hasToken   "base-linked-data" ;
+        rdfs:seeAlso    <> .
+
+#################################################################
+#  Identity
+#################################################################
+
+:base-linked-data prof:hasResource :base-identity-convention .
+
+:base-identity-convention
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Identity and dereferencing"@en ;
+        dcterms:description """Every subject the deployment authors is an IRI below
+PUBLIC_BASE_IRI. Dereferencing that IRI returns the statements about the
+resource, the content of the named graph it names, its reifying statements,
+and the statements that point at it.
+
+Blank nodes are not used for resources a consumer may need to reference
+across a request boundary. The dataset is exported as Turtle and TriG, so a
+blank node identifier is not stable between exports.
+
+Content negotiation follows the `Accept` header. A `?format=` parameter and a
+filename extension both override it. HTML is the default for a request with no
+usable preference."""@en .
+
+#################################################################
+#  Named graphs
+#################################################################
+
+:base-linked-data prof:hasResource :base-graph-roles .
+
+:base-graph-roles
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Named graph roles"@en ;
+        dcterms:description """The dataset writes no named graph. The default graph holds
+the asserted current state and its provenance: the generation of each
+resource, and the reifying entities of the statements that changed. The
+provenance profile tells a current statement apart from a superseded one, so
+no graph name is needed for it.
+
+Older exports of the Blender add-on wrote the spatial history into the named
+graph `<spatial-history>`. A consumer that reads such an export must read
+the provenance patterns from that graph as well."""@en .
+
+#################################################################
+#  RDF and SPARQL features
+#################################################################
+
+:base-linked-data prof:hasResource :base-rdf-features .
+
+:base-rdf-features
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Required RDF and SPARQL features"@en ;
+        dcterms:description """A conforming consumer must support RDF 1.2 triple terms and
+SPARQL 1.2. The dataset asserts statements about statements with `rdf:reifies`
+and a triple term. A consumer that parses only RDF 1.1 will reject the
+Turtle and TriG documents, because they carry the `VERSION \"1.2\"` directive.
+
+No published JSON-LD version can express a triple term. A JSON-LD
+representation of a resource omits its reifying statements and the response
+carries a `Warning` header. Request Turtle, TriG, N-Triples, N-Quads, or
+RDF/XML to receive them.
+
+This profile states what the data uses. What the endpoint can process is a
+separate claim, made by the SPARQL Service Description at the endpoint
+itself."""@en .

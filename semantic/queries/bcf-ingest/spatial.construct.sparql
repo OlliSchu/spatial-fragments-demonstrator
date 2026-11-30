@@ -1,0 +1,40 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX gom:     <https://w3id.org/gom#>
+PREFIX spot:    <https://w3id.org/spot#>
+PREFIX spot-sg: <https://w3id.org/spot/sg#>
+PREFIX qudt:    <http://qudt.org/schema/qudt/>
+
+# The SPOT placement edges of every space.
+#
+# The chain length is not known in advance, so the ingest cannot ask for a fixed
+# depth. Rather than walking the chain per pose with a property path, this query
+# ships every placement edge and lets the ingest compose the chains in memory.
+#
+# That choice is deliberate. A property path anchored on each of a thousand
+# camera poses re-walks the shared ancestors once per pose, which does not
+# finish on a benchmark-sized dataset. The edge set is small and linear in the
+# number of spaces, and composing it in memory is what this service is for.
+#
+# The rdf:type of the appearance must travel with it. A space may be placed
+# more than once: a floor plan sits both in its document and in the building.
+# `normalizeScene` picks between them by appearance type, preferring an
+# AssetAppearance over a DocumentAppearance. Without the type both score the
+# same and load order decides, which can select the branch that never reaches
+# the project reference space.
+#
+# Each OPTIONAL here binds at most one value per appearance, so no OPTIONAL
+# multiplies the result of another.
+CONSTRUCT {
+  ?space spot:hasAppearance ?appearance .
+  ?appearance spot:appearsIn ?parent ;
+    rdf:type ?appearanceType ;
+    gom:hasTransformationMatrix ?matrix .
+}
+WHERE {
+  ?space spot:hasAppearance ?appearance .
+  ?appearance spot:appearsIn ?parent .
+  OPTIONAL { ?appearance rdf:type ?appearanceType }
+  # A missing matrix is an implicit identity, per spot-sg. It stays absent.
+  OPTIONAL { ?appearance gom:hasTransformationMatrix ?matrix }
+}

@@ -1,0 +1,20 @@
+PREFIX spot:    <https://w3id.org/spot#>
+PREFIX spot-sg: <https://w3id.org/spot/sg#>
+PREFIX qudt:    <http://qudt.org/schema/qudt/>
+
+# The attributes of a space, and the link from a pose to what it represents.
+#
+# Separate from the type query because a UNION that shares its subject variable
+# across branches makes the planner merge large intermediate results.
+CONSTRUCT {
+  ?space spot:represents ?represented ;
+    qudt:hasUnit ?unit ;
+    spot-sg:hasBoundingBox ?boundingBox .
+}
+WHERE {
+  { ?space spot:represents ?represented }
+  UNION
+  { ?space qudt:hasUnit ?unit }
+  UNION
+  { ?space spot-sg:hasBoundingBox ?boundingBox }
+}

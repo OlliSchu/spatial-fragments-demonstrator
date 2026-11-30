@@ -1,0 +1,126 @@
+# Local additions to the pinned BCF API contract.
+#
+# The file `openapi.yaml` stays unchanged, so that it stays the upstream
+# revision (buildingSMART/BCF-API, branch `release_3_0`).
+# A path that this deployment adds beyond the standard goes in this file.
+#
+# This file describes additions only. It is not a complete document, and the
+# service does not merge it into `openapi.yaml` at run time. The
+# response-validation tests read the pinned contract. A path in this file is
+# outside those tests, because no buildingSMART schema governs it.
+openapi: "3.0.2"
+info:
+  title: BCF API local extensions
+  version: "3.0"
+paths:
+  /bcf/{version}/projects/{project_id}/bcfzip:
+    parameters:
+      - $ref: "openapi.yaml#/components/parameters/version"
+      - $ref: "openapi.yaml#/components/parameters/project_id"
+      - name: frame
+        in: query
+        required: false
+        description: >-
+          Reframes every Viewpoint's camera and geometry into a different
+          spatial frame than the project's reference space, before writing
+          them into the export. The value is the absolute IRI of a space in
+          the project's graph, as listed by `GET
+          .../projects/{project_id}/frames`, or the literal `self` for the
+          reference space (equivalent to omitting the parameter).
+
+          A frame lets an export land correctly in a tool that reads
+          coordinates from a source other than the project's own reference
+          space — an IFC model, for example, whose own origin is not the
+          reference space origin.
+
+          This parameter exists only on this local extension path. The
+          standard JSON paths always serve coordinates in the reference
+          space: the BCF contract has no field that would let a JSON response
+          say which frame its coordinates are in.
+        schema:
+          type: string
+    get:
+      summary: Get Project as BCF XML
+      description: >-
+        Retrieve the whole project as a BCF 3.0 `.bcfzip` container. The
+        container holds `bcf.version`, `project.bcfp`, and `extensions.xml`.
+        It also holds one directory for each topic. A topic directory holds the
+        file `markup.bcf`, one `.bcfv` file for each viewpoint, and the
+        snapshot images.
+
+        The BCF REST API has no path that returns this file format. This path
+        is a local extension, because other BCF tools read a `.bcfzip`. The
+        response holds no data that the standard paths do not also serve.
+
+        If the service cannot read a snapshot, it omits that image. The export
+        is still successful.
+      tags:
+        - Project
+      responses:
+        "200":
+          description: OK
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: >-
+            The frame parameter is repeated, not a string, or not an absolute
+            IRI.
+        "404":
+          description: >-
+            The project is not available, or the frame parameter is a valid
+            IRI but not a space in this project.
+        "409":
+          description: >-
+            The frame parameter names a space that is disconnected from the
+            project's reference space, or whose placement is not invertible.
+        "502":
+          description: >-
+            A Viewpoint could not be reframed into the requested frame. The
+            whole export fails rather than silently dropping that Viewpoint.
+  /bcf/{version}/projects/{project_id}/frames:
+    parameters:
+      - $ref: "openapi.yaml#/components/parameters/version"
+      - $ref: "openapi.yaml#/components/parameters/project_id"
+    get:
+      summary: List the spatial frames a BCF XML export can be reframed into
+      description: >-
+        Lists every space in the project's graph that can be resolved into
+        the project's reference space, and so is a valid `?frame=` value on
+        `GET .../projects/{project_id}/bcfzip`. A space that exists in the
+        graph but cannot be resolved (disconnected from the reference space,
+        or a non-invertible placement) is left out of this list; requesting
+        it as a frame answers 409, not 404.
+
+        Not in the buildingSMART contract, for the same reason the `.bcfzip`
+        export is not: the standard REST API has no concept of a spatial
+        frame.
+      tags:
+        - Project
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - space_iri
+                    - types
+                  properties:
+                    space_iri:
+                      type: string
+                      description: The absolute IRI to pass as `?frame=`.
+                    types:
+                      type: array
+                      items:
+                        type: string
+                      description: Every asserted RDF class of the space.
+                    label:
+                      type: string
+        "404":
+          description: The project is not available.

@@ -1,0 +1,54 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?projectId ?topic ?guid ?title ?description
+       ?creationDate ?creationAuthor ?index
+       ?topicType ?topicStatus ?priority ?stage ?labelResource ?label
+       ?assignedTo ?dueDate ?referenceLink
+WHERE {
+  ?project rdf:type bcfOWL:Project ;
+    dcterms:identifier ?projectId .
+
+  ?topic rdf:type bcfOWL:Topic ;
+    bcfOWL:hasProject ?project ;
+    dcterms:identifier ?guid ;
+    dcterms:title ?title ;
+    dcterms:creator ?creator ;
+    dcterms:created ?creationDate .
+
+  OPTIONAL { ?creator dcterms:identifier ?creatorId }
+  OPTIONAL { ?creator foaf:name ?creatorName }
+  BIND(COALESCE(?creatorId, ?creatorName, STR(?creator)) AS ?creationAuthor)
+
+  OPTIONAL { ?topic dcterms:description ?description }
+  OPTIONAL { ?topic bcfOWL:hasIndex ?index }
+  OPTIONAL { ?topic bcfOWL:hasDueDate ?dueDate }
+  OPTIONAL { ?topic bcfOWL:hasReferenceLink ?referenceLink }
+
+  OPTIONAL {
+    ?topic bcfOWL:hasAssignedTo ?assignee .
+    OPTIONAL { ?assignee dcterms:identifier ?assigneeId }
+    OPTIONAL { ?assignee foaf:name ?assigneeName }
+    BIND(COALESCE(?assigneeId, ?assigneeName, STR(?assignee)) AS ?assignedTo)
+  }
+  OPTIONAL {
+    ?topic bcfOWL:hasTopicType/skos:prefLabel ?topicType .
+  }
+  OPTIONAL {
+    ?topic bcfOWL:hasTopicStatus/skos:prefLabel ?topicStatus .
+  }
+  OPTIONAL {
+    ?topic bcfOWL:hasPriority/skos:prefLabel ?priority .
+  }
+  OPTIONAL {
+    ?topic bcfOWL:hasStage/skos:prefLabel ?stage .
+  }
+  OPTIONAL {
+    ?topic bcfOWL:hasLabels ?labelResource .
+    ?labelResource skos:prefLabel ?label .
+  }
+}
+ORDER BY ?creationDate ?guid

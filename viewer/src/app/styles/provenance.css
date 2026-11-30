@@ -1,0 +1,79 @@
+/* The provenance controls and the timeline over the viewport. */
+
+.provenance-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+/* Above the overlays that read the scene — the hover tip, the axis key — rather
+   than level with them. The timeline is the control the user is working in
+   while provenance mode is on, and at an equal z-index the tip that names
+   whatever the pointer grazes on its way to a button painted over it, because
+   it comes later in the document. */
+.provenance-timeline {
+  position: absolute;
+  z-index: 5;
+  bottom: 52px;
+  left: 50%;
+  width: min(76%, 900px);
+  padding: 12px 20px 10px;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--shadow) 53%, transparent);
+}
+.provenance-timeline[hidden] {
+  display: none;
+}
+.provenance-slider {
+  width: 100%;
+  margin: 9px 0 0;
+  accent-color: var(--accent-blue-text);
+}
+.provenance-transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.provenance-transport button {
+  min-width: 40px;
+  border: 0;
+  background: transparent;
+  font-size: 17px;
+  cursor: pointer;
+}
+.provenance-transport button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.provenance-time {
+  justify-self: end;
+  white-space: nowrap;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.provenance-list {
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.provenance-list button {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+}
+.provenance-list button.selected {
+  background: var(--control);
+  box-shadow: inset 3px 0 var(--accent-red);
+}
+.provenance-event-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

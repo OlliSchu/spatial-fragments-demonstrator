@@ -1,0 +1,8 @@
+{
+  "title": "Nibelungenbrücke Worms",
+  "graph": ["scene.ttl", "spatial-history.trig"],
+  "mutations": "mutations.trig",
+  "assets": {
+    "/assets/ifc/": "assets/ifc/"
+  }
+}

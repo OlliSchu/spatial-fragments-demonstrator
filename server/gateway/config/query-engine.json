@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql/^5.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/runner/^5.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-rdf-join-inner-multi-bind-source/^5.0.0/components/context.jsonld"
+  ],
+  "import": ["ccqs:config/config-default-v5-1-3.json"],
+  "@id": "urn:comunica:default:Runner",
+  "@type": "Runner",
+  "actors": [
+    {
+      "@id": "urn:comunica:default:rdf-join/actors#inner-multi-bind-source",
+      "@type": "ActorRdfJoinMultiBindSource",
+      "blockSize": 4096
+    }
+  ]
+}

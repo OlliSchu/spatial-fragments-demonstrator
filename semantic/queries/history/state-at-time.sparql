@@ -1,0 +1,30 @@
+PREFIX gom:  <https://w3id.org/gom#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# Replace the value in BIND with the playback time.
+# This query returns the latest matrix assertion for each appearance.
+SELECT ?appearance ?matrix ?activity ?time
+WHERE {
+  BIND("2025-01-01T09:30:00Z"^^xsd:dateTime AS ?cursor)
+  ?assertion rdf:reifies ?statement ;
+             prov:wasGeneratedBy ?activity .
+  ?activity prov:endedAtTime ?time .
+  BIND(SUBJECT(?statement) AS ?appearance)
+  BIND(PREDICATE(?statement) AS ?predicate)
+  BIND(OBJECT(?statement) AS ?matrix)
+  FILTER(?predicate = gom:hasTransformationMatrix && ?time <= ?cursor)
+  FILTER NOT EXISTS {
+    ?newer rdf:reifies ?newerStatement ;
+           prov:wasGeneratedBy ?newerActivity .
+    ?newerActivity prov:endedAtTime ?newerTime .
+    FILTER(
+      SUBJECT(?newerStatement) = ?appearance &&
+      PREDICATE(?newerStatement) = gom:hasTransformationMatrix &&
+      ?newerTime <= ?cursor &&
+      ?newerTime > ?time
+    )
+  }
+}
+ORDER BY ?appearance

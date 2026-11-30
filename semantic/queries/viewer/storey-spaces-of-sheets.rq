@@ -1,0 +1,20 @@
+# The spaces that each floor plan of a page shows: the storey that the plan
+# cuts, and the spaces in that storey.
+#
+# The viewer replaces the VALUES row with the sheets of the page, and the
+# SERVICE IRI with the SPOT-Q satellite that it is configured for.
+# ?storey comes back so that the viewer can drop it from its own results: a
+# storey is within itself.
+PREFIX spot-q: <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX bot: <https://w3id.org/bot#>
+
+SELECT DISTINCT ?sheet ?space ?storey WHERE {
+  VALUES ?sheet { <urn:spatial-viewer:sheet> }
+  ?storey spot:represents ?storeyReferent .
+  ?storeyReferent a bot:Storey .
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?storey spot-q:intersects [ spot-q:target ?sheet ] .
+    ?space spot-q:within [ spot-q:target ?storey ; spot-q:limit 500 ] .
+  }
+}

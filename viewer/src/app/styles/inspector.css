@@ -1,0 +1,224 @@
+/* The inspector: origin, details, content, and the sheet tools. */
+
+.inspector-origin {
+  margin: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-raised);
+}
+.inspector-origin > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.origin-coordinates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.origin-coordinates > span {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  align-items: baseline;
+}
+.origin-coordinates output {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-overflow: ellipsis;
+}
+.inspector-details {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px 12px;
+  padding: 2px 14px 16px;
+}
+.inspector-details dt,
+.inspector-details dd {
+  margin: 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+}
+.inspector-details dt {
+  padding-top: 7px;
+}
+.inspector-details a {
+  color: var(--accent-blue-text);
+  text-decoration-color: var(--accent-blue-text);
+  text-underline-offset: 2px;
+}
+.inspector-details a:hover {
+  color: var(--accent-blue-text);
+  text-decoration-color: currentColor;
+}
+/* The controls that act on the sheet, gathered into one strip in the corner.
+   They used to be two separate text boxes — one centred, one top-left — and
+   the wording grew with whatever the sheet happened to carry. As icons they
+   keep a fixed size, so the strip never crowds the drawing behind it. */
+.sheet-tools {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.sheet-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface-raised) 90%, transparent);
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.sheet-tool svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  /* The glyph is decoration over a clickable box: a click must always be the
+     button's, never the path's, or the target reported to the handler varies
+     with where inside the icon the pointer landed. */
+  pointer-events: none;
+}
+.sheet-tool:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+.sheet-tool:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+/* The page is on screen: the control that hides it reads as the active one. */
+.sheet-tool[aria-pressed="true"] {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue-text);
+}
+.sheet-tool-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.inspector-picture {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 14px 16px;
+}
+.inspector-picture h4 {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.inspector-picture img {
+  width: 100%;
+  max-height: 220px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  object-fit: contain;
+}
+.picture-toggle {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.picture-toggle:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  background: var(--surface-raised);
+}
+.picture-toggle:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.inspector-bcf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 14px 16px;
+}
+.inspector-bcf h4 {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.inspector-bcf button {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.inspector-bcf button:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  background: var(--surface-raised);
+}
+/* Disabled entries state their reason in the title, so the cursor must not
+   suggest the control is merely busy. */
+.inspector-bcf button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+dl {
+  margin: 0;
+}
+dt {
+  margin-top: 9px;
+  color: var(--text-subtle);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.empty {
+  color: var(--text-subtle);
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.panel-heading h2 {
+  flex: 1;
+  border: 0;
+}
+.panel-heading button {
+  margin-right: 9px;
+}
+.primary {
+  background: var(--accent-red-text);
+  border-color: var(--accent-red);
+  color: var(--white);
+  font-weight: 700;
+}

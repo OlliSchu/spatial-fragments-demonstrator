@@ -1,0 +1,22 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+# The multi-valued properties of a Topic: reference links and labels.
+#
+# Kept out of the main Topic query because two independent multi-valued
+# OPTIONAL blocks produce their cross product. A Topic with five labels and
+# three reference links would otherwise yield fifteen rows.
+CONSTRUCT {
+  ?topic bcfOWL:hasReferenceLink ?referenceLink ;
+    bcfOWL:hasLabels ?labelResource .
+  ?labelResource skos:prefLabel ?labelValue .
+}
+WHERE {
+  { ?topic bcfOWL:hasReferenceLink ?referenceLink }
+  UNION
+  {
+    ?topic bcfOWL:hasLabels ?labelResource .
+    ?labelResource skos:prefLabel ?labelValue .
+  }
+}

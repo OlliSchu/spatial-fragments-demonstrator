@@ -1,0 +1,12 @@
+/* The styles of the viewer, in cascade order. */
+@import "./base.css";
+@import "./panels.css";
+@import "./provenance.css";
+@import "./inspector.css";
+@import "./bcf.css";
+@import "./plan-filter.css";
+@import "./spatial-query.css";
+@import "./walk.css";
+@import "./evaluation.css";
+@import "./code-view.css";
+@import "./scenarios.css";

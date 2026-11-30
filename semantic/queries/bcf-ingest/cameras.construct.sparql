@@ -1,0 +1,20 @@
+PREFIX bcfOWL: <https://w3id.org/bcfOWL#>
+
+# The parameters of every BCF camera.
+#
+# Deliberately anchored on the parameter itself rather than reached through the
+# Viewpoint. Binding `?camera` inside an OPTIONAL and then joining further
+# patterns onto it leaves the planner with an unbound subject, which does not
+# finish on a Topic with a thousand Viewpoints.
+CONSTRUCT {
+  ?camera bcfOWL:hasFieldOfView ?fieldOfView ;
+    bcfOWL:hasViewToWorldScale ?viewToWorldScale ;
+    bcfOWL:hasAspectRatio ?aspectRatio .
+}
+WHERE {
+  { ?camera bcfOWL:hasFieldOfView ?fieldOfView }
+  UNION
+  { ?camera bcfOWL:hasViewToWorldScale ?viewToWorldScale }
+  UNION
+  { ?camera bcfOWL:hasAspectRatio ?aspectRatio }
+}

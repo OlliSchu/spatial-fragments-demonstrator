@@ -1,0 +1,88 @@
+# E2 Domhof 6 (CQ-P3): Where was the crack in the staircase at ?t, how was it
+# placed, and by whom?
+#
+# Hop 1 is the placement of the crack: the appearance that the crack was
+# linked to at ?t, the space it appears in, the method (SPOT-SG with a
+# matrix, SPOT-AM with boundary point mappings), and the activity, the agent
+# and the time of the link. Hop 2 is the place of that space in the building:
+# its appearance in the AssetSpace. A room has no hop 2, because it is in a
+# storey.
+
+PREFIX domhof:  <http://localhost:4000/scene/>
+PREFIX gom:     <https://w3id.org/gom#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX spot:    <https://w3id.org/spot#>
+PREFIX spot-am: <https://w3id.org/spot/am#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?hop ?space ?appearance ?target ?method ?matrix
+       (COUNT(DISTINCT ?pointMapping) AS ?boundaryPointMappings)
+       ?activity ?agent ?time
+WHERE {
+  VALUES ?t { "2026-11-05T14:00:00Z"^^xsd:dateTime }
+
+  # The space of each hop. Hop 2 starts from the space that the crack
+  # appeared in at ?t.
+  { BIND(1 AS ?hop) BIND(domhof:pointspace-damage-visit3-riss-treppenhaus AS ?space) }
+  UNION
+  {
+    BIND(2 AS ?hop)
+    { domhof:pointspace-damage-visit3-riss-treppenhaus spot:hasAppearance ?first
+      FILTER NOT EXISTS { [] rdf:reifies <<( domhof:pointspace-damage-visit3-riss-treppenhaus spot:hasAppearance ?first )>> }
+      OPTIONAL { domhof:pointspace-damage-visit3-riss-treppenhaus prov:wasGeneratedBy/prov:endedAtTime ?firstFrom } }
+    UNION
+    { ?r0 rdf:reifies <<( domhof:pointspace-damage-visit3-riss-treppenhaus spot:hasAppearance ?first )>>
+      OPTIONAL { ?r0 prov:wasGeneratedBy ?g0 . ?g0 prov:endedAtTime ?firstFrom
+                 FILTER NOT EXISTS { ?r0 prov:wasInvalidatedBy ?g0 } }
+      OPTIONAL { ?r0 prov:wasInvalidatedBy/prov:endedAtTime ?firstTo } }
+    ?first spot:appearsIn ?space .
+  }
+  # ?t is not in scope inside the UNION, so the time of the first link is
+  # compared here.
+  FILTER(COALESCE(?firstFrom <= ?t, true) && COALESCE(?firstTo > ?t, true))
+
+  # The link of the space to its appearance, if it held at ?t. A link
+  # without a reifier holds from the generation of its space. A reifier
+  # gives the activity that made the link and the one that ended it.
+  { ?space spot:hasAppearance ?appearance
+    FILTER NOT EXISTS { [] rdf:reifies <<( ?space spot:hasAppearance ?appearance )>> }
+    OPTIONAL { ?space prov:wasGeneratedBy ?made . ?made prov:endedAtTime ?madeAt } }
+  UNION
+  { ?r1 rdf:reifies <<( ?space spot:hasAppearance ?appearance )>>
+    OPTIONAL { ?r1 prov:wasGeneratedBy ?made . ?made prov:endedAtTime ?madeAt
+               FILTER NOT EXISTS { ?r1 prov:wasInvalidatedBy ?made } }
+    OPTIONAL { ?r1 prov:wasInvalidatedBy/prov:endedAtTime ?madeTo } }
+  FILTER(COALESCE(?madeAt <= ?t, true) && COALESCE(?madeTo > ?t, true))
+
+  ?appearance spot:appearsIn ?target .
+  # Hop 2 is the place in the building, not the sheet of a plan.
+  FILTER(?hop = 1 || EXISTS { ?target a spot:AssetSpace })
+
+  # SPOT-SG: the matrix of the appearance that held at ?t.
+  OPTIONAL {
+    { ?appearance gom:hasTransformationMatrix ?matrix
+      FILTER NOT EXISTS { [] rdf:reifies <<( ?appearance gom:hasTransformationMatrix ?matrix )>> }
+      OPTIONAL { ?appearance prov:wasGeneratedBy/prov:endedAtTime ?matrixFrom } }
+    UNION
+    { ?r2 rdf:reifies <<( ?appearance gom:hasTransformationMatrix ?matrix )>>
+      OPTIONAL { ?r2 prov:wasGeneratedBy ?g2 . ?g2 prov:endedAtTime ?matrixFrom
+                 FILTER NOT EXISTS { ?r2 prov:wasInvalidatedBy ?g2 } }
+      OPTIONAL { ?r2 prov:wasInvalidatedBy/prov:endedAtTime ?matrixTo } }
+    FILTER(COALESCE(?matrixFrom <= ?t, true) && COALESCE(?matrixTo > ?t, true))
+  }
+  BIND(IF(BOUND(?matrix), "SPOT-SG", "SPOT-AM") AS ?method)
+
+  # SPOT-AM: the boundary point mappings of the appearance. The earlier
+  # appearances of the crack keep them, so they need no time of their own.
+  OPTIONAL { ?appearance spot-am:hasBoundaryPointMapping ?pointMapping }
+
+  # The provenance of the placement of the crack. Hop 2 states only where
+  # the space is: its link is older than every step.
+  OPTIONAL { ?made prov:wasAssociatedWith ?madeBy }
+  BIND(IF(?hop = 1, ?made, ?none) AS ?activity)
+  BIND(IF(?hop = 1, ?madeBy, ?none) AS ?agent)
+  BIND(IF(?hop = 1, ?madeAt, ?none) AS ?time)
+}
+GROUP BY ?hop ?space ?appearance ?target ?method ?matrix ?activity ?agent ?time
+ORDER BY ?hop ?space ?appearance

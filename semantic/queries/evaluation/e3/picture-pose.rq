@@ -1,0 +1,22 @@
+# E3: the pose of each picture in the AssetSpace, through SOSA and SPOT.
+#
+# A picture is a sosa:Observation. The space that represents it has the
+# camera pose. The SPOT-Q satellite resolves the chain of placements from this
+# space to the AssetSpace. The query uses no bcfOWL term, so it gives the
+# same rows with and without the BCF layer.
+
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX spot-q: <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX domhof: <http://localhost:4000/scene/>
+
+SELECT ?picture ?cameraSpace ?matrix WHERE {
+  ?picture a sosa:Observation .
+  ?cameraSpace spot:represents ?picture .
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?cameraSpace spot-q:transformationMatrix [
+      spot-q:target domhof:assetspace-domhof-6 ;
+      spot-q:value ?matrix ] .
+  }
+}
+ORDER BY ?picture

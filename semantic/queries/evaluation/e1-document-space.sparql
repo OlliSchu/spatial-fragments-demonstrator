@@ -1,0 +1,38 @@
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX spot-q: <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+PREFIX bot: <https://w3id.org/bot#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX domhof: <http://localhost:4000/scene/>
+
+SELECT ?picture ?storey ?distance WHERE {
+  VALUES (?plan ?damage ?radius) {
+    (domhof:documentspace-gc-030
+     domhof:ref_damage_pointspace-damage-visit3-riss-hinten-links 3.0)
+  }
+  ?damageSpace spot:represents ?damage .
+  ?floorPlan a spot:HorizontalAreaSpace ;
+    spot:hasAppearance/spot:appearsIn ?plan .
+  ?storeySpace spot:represents ?storey .
+  ?storey a bot:Storey .
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?storeySpace spot-q:intersects [
+      spot-q:target ?floorPlan ] .
+  }
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?damageSpace spot-q:within [
+      spot-q:target ?storeySpace ] .
+  }
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?cameraSpace spot-q:nearby [
+      spot-q:center ?damageSpace ;
+      spot-q:radius ?radius ;
+      spot-q:value ?distance ] .
+  }
+  ?cameraSpace spot:represents ?picture .
+  ?picture a sosa:Observation .
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?cameraSpace spot-q:within [
+      spot-q:target ?storeySpace ] .
+  }
+}
+ORDER BY ?distance

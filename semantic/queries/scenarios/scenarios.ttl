@@ -1,0 +1,188 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mf:      <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt:      <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix sc:      <vocabulary#> .
+@prefix :        <#> .
+
+#################################################################
+#  Scenarios of the spatial viewer
+#
+#  The Scenarios tab of the spatial viewer reads this file. Each scenario
+#  shows one capability of the demonstrator in a few seconds. A scenario
+#  runs a query (qt:query), sets a view of the Asset Space (sc:view), opens
+#  a context (sc:context), or moves the provenance to an activity
+#  (sc:atActivity). The relative IRIs resolve against this file.
+#################################################################
+
+<>      a               mf:Manifest ;
+        rdfs:label      "Scenarios of the spatial viewer"@en ;
+        mf:entries      (
+          :pictures-in-room
+          :pictures-near-damage
+          :damages-in-rooms
+          :plan-with-rooms
+          :latest-plans
+          :plans-in-february
+        ) .
+
+#################################################################
+#  Spatial queries
+#################################################################
+
+:pictures-in-room
+        a               sc:Scenario ;
+        dcterms:title   "Pictures in a room"@en ;
+        sc:capability   "Spatial query" ;
+        sc:project      "domhof-6" ;
+        dcterms:abstract "Which pictures were taken in the Essraum?"@en ;
+        dcterms:description """The pictures are placed on the numbered OG plan. The
+room is a volume of the room model. No statement links a picture to the room.
+SPOT-Q finds the pictures because both placements lead into the same
+AssetSpace."""@en ;
+        qt:query        <pictures-in-room.rq> ;
+        sc:origin       "room" ;
+        sc:result       "picture" .
+
+:pictures-near-damage
+        a               sc:Scenario ;
+        dcterms:title   "Pictures near a damage"@en ;
+        sc:capability   "Spatial query" ;
+        sc:project      "domhof-6" ;
+        dcterms:abstract "Which pictures show the damage in the Boden of the DG?"@en ;
+        dcterms:description """The query searches 3 m around the damage. The box
+shows the search region. The distance is the gap between the bounding boxes
+of the damage and of the picture."""@en ;
+        qt:query        <pictures-near-damage.rq> ;
+        sc:origin       "damage" ;
+        sc:radius       "radius" ;
+        sc:result       "picture" ;
+        sc:distance     "distance" .
+
+:damages-in-rooms
+        a               sc:Scenario ;
+        dcterms:title   "A damage from a plan"@en ;
+        sc:capability   "Spatial query" ;
+        sc:project      "domhof-6" ;
+        dcterms:abstract "In which room are the damages of the third site visit?"@en ;
+        dcterms:description """The surveyor drew three damages on the conversion plans
+of the OG and the DG in October 2026. The architect modelled the rooms in June
+2026, from the design plans. SPOT-Q finds the damages in the 1-Flur, the 2-Flur
+and the 2-Zimmer, because the plans and the rooms are placed in the same
+AssetSpace."""@en ;
+        qt:query        <damages-in-rooms.rq> ;
+        sc:scope        "room" ;
+        sc:result       "damage" ;
+        sc:note         "roomName" .
+
+#################################################################
+#  Documents
+#################################################################
+
+:plan-with-rooms
+        a               sc:Scenario ;
+        dcterms:title   "An old plan with the room model"@en ;
+        sc:capability   "Documents" ;
+        sc:project      "domhof-6" ;
+        dcterms:abstract "How does the room model fit the plan GC_030?"@en ;
+        dcterms:description """The plan GC_030 of February 2026 opens in its own
+coordinates, in pixels. The rooms come from the room model of June 2026, not
+from the plan. The viewer asks SPOT-Q which rooms each sheet cuts and draws
+them on the page."""@en ;
+        sc:context      <http://localhost:4000/scene/documentspace-gc-030> .
+
+#################################################################
+#  Provenance
+#################################################################
+
+:latest-plans
+        a               sc:Scenario ;
+        dcterms:title   "The latest plan of each storey"@en ;
+        sc:capability   "Provenance" ;
+        sc:project      "domhof-6" ;
+        dcterms:abstract "Which floor plans are current?"@en ;
+        dcterms:description """The spatial history gives the time at which each
+plan was placed. Of the plans of a storey, the view shows only the latest
+placed one, with its pictures. The layer menu shows the other views."""@en ;
+        sc:view         "latest-plans" .
+
+:plans-in-february
+        a               sc:Scenario ;
+        dcterms:title   "Spatial documentation as of February 2026"@en ;
+        sc:capability   "Provenance" ;
+        sc:project      "domhof-6" ;
+        dcterms:abstract "Which plans were current before the design phase?"@en ;
+        dcterms:description """The history moves back to the event at which the
+GC_030 Dachgeschoss was placed. The same view now shows the GC_030 plans as
+the latest plans. Move the slider to see the later plans arrive."""@en ;
+        sc:view         "latest-plans" ;
+        sc:atActivity   <http://localhost:4000/scene/spatial-history/activity/0007-place-gc-030-dachgeschoss> .
+
+#################################################################
+#  Vocabulary
+#
+#  A variable is given by its name without "?". The viewer reads its value
+#  from the result rows, or from the first VALUES row of the query. The
+#  value can be a space, or a resource that a space represents.
+#################################################################
+
+sc:Scenario
+        a               rdfs:Class ;
+        rdfs:label      "Scenario"@en ;
+        rdfs:comment    "A short demonstration of one capability. dcterms:abstract is the question on the card. dcterms:description explains the result."@en .
+
+sc:capability
+        a               rdf:Property ;
+        rdfs:label      "capability"@en ;
+        rdfs:comment    "The capability that the scenario shows, for example Spatial query. The tab groups the scenarios by it."@en .
+
+sc:project
+        a               rdf:Property ;
+        rdfs:label      "project"@en ;
+        rdfs:comment    "The project in graph/ that the scenario uses. The tab lists only the scenarios of the loaded project."@en .
+
+sc:view
+        a               rdf:Property ;
+        rdfs:label      "view"@en ;
+        rdfs:comment    "A view of the Asset Space: latest-model, latest-plans, all-plans, or everything."@en .
+
+sc:context
+        a               rdf:Property ;
+        rdfs:label      "context"@en ;
+        rdfs:comment    "The root space of the context that the scenario opens, for example a DocumentSpace."@en .
+
+sc:atActivity
+        a               rdf:Property ;
+        rdfs:label      "at activity"@en ;
+        rdfs:comment    "A SPOT activity of the spatial history. The viewer opens Provenance mode at this activity."@en .
+
+sc:origin
+        a               rdf:Property ;
+        rdfs:label      "origin"@en ;
+        rdfs:comment    "The variable of the space that the query starts from. The scene selects it."@en .
+
+sc:radius
+        a               rdf:Property ;
+        rdfs:label      "radius"@en ;
+        rdfs:comment    "The variable of the search radius, in the unit of the AssetSpace. The scene draws the search region."@en .
+
+sc:scope
+        a               rdf:Property ;
+        rdfs:label      "scope"@en ;
+        rdfs:comment    "The variable of the spaces that limit the query, for example a room. The scene shows them without the result highlight."@en .
+
+sc:result
+        a               rdf:Property ;
+        rdfs:label      "result"@en ;
+        rdfs:comment    "The variable of the results. The scene highlights them, and the tab lists them."@en .
+
+sc:distance
+        a               rdf:Property ;
+        rdfs:label      "distance"@en ;
+        rdfs:comment    "The variable of a distance. The tab shows it beside the result."@en .
+
+sc:note
+        a               rdf:Property ;
+        rdfs:label      "note"@en ;
+        rdfs:comment    "The variable of a short text. The tab shows it beside the result."@en .

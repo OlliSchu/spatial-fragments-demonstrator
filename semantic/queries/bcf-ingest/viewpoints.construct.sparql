@@ -1,0 +1,49 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+
+# Viewpoints, their camera links, and their snapshot metadata.
+#
+# The camera parameters travel in `cameras.construct.sparql`, and the visual
+# state in `viewpoint-geometry.construct.sparql`. Each split removes a join that
+# the query planner cannot narrow.
+CONSTRUCT {
+  ?viewpoint rdf:type bcfOWL:Viewpoint ;
+    bcfOWL:hasProject ?project ;
+    bcfOWL:hasTopic ?topic ;
+    dcterms:identifier ?guid ;
+    bcfOWL:hasIndex ?index ;
+    bcfOWL:hasPerspectiveCamera ?perspectiveCamera ;
+    bcfOWL:hasOrthogonalCamera ?orthogonalCamera ;
+    bcfOWL:hasSnapshot ?snapshot .
+
+  ?snapshot dcat:distribution ?snapshotDistribution .
+  ?snapshotDistribution dcat:mediaType ?snapshotMediaType ;
+    dcat:downloadURL ?snapshotDownloadUrl ;
+    dcat:accessURL ?snapshotAccessUrl .
+}
+WHERE {
+  ?viewpoint rdf:type bcfOWL:Viewpoint ;
+    bcfOWL:hasProject ?project ;
+    bcfOWL:hasTopic ?topic ;
+    dcterms:identifier ?guid .
+
+  OPTIONAL { ?viewpoint bcfOWL:hasIndex ?index }
+  OPTIONAL { ?viewpoint bcfOWL:hasPerspectiveCamera ?perspectiveCamera }
+  OPTIONAL { ?viewpoint bcfOWL:hasOrthogonalCamera ?orthogonalCamera }
+
+  OPTIONAL {
+    ?viewpoint bcfOWL:hasSnapshot ?snapshot .
+    OPTIONAL {
+      ?snapshot dcat:distribution ?snapshotDistribution .
+      ?snapshotDistribution dcat:mediaType ?snapshotMediaType .
+      # Where the bytes are. The service does not hold the image; the snapshot
+      # route fetches this URL from the gateway's blob mount.
+      # Without these two the projection resolves a media type and no location,
+      # and the route can only answer 404.
+      OPTIONAL { ?snapshotDistribution dcat:downloadURL ?snapshotDownloadUrl }
+      OPTIONAL { ?snapshotDistribution dcat:accessURL ?snapshotAccessUrl }
+    }
+  }
+}

@@ -1,0 +1,243 @@
+VERSION "1.2"
+
+
+
+@prefix domhof: <http://localhost:4000/scene/> .
+
+@prefix bcf: <http://localhost:4000/scene/bcf/> .
+
+@prefix bcfOWL: <https://w3id.org/bcfOWL#> .
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+@prefix schema: <http://schema.org/> .
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+
+bcf:project a bcfOWL:Project ;
+    dcterms:identifier "b25906e0-2ca8-4fcd-97d9-8b4a4a2b9a3f" ;
+    dcterms:title "Domhof 6 picture test project" ;
+    bcfOWL:referenceSpace domhof:assetspace-domhof-6 ;
+    bcfOWL:hasExtensionSchema bcf:extension_schema .
+
+bcf:extension_schema a bcfOWL:ExtensionSchema ;
+    bcfOWL:hasStatusScheme bcf:status_scheme ;
+    bcfOWL:hasTypeScheme bcf:type_scheme ;
+    bcfOWL:hasLabelScheme bcf:label_scheme ;
+    bcfOWL:hasPriorityScheme bcf:priority_scheme ;
+    bcfOWL:hasStageScheme bcf:stage_scheme ;
+    bcfOWL:hasUser bcf:test_author, bcf:reviewer .
+
+bcf:test_author a prov:Person, prov:Agent ;
+    dcterms:identifier "blender-test-author@example.org" ;
+    foaf:name "Blender Test Author" .
+
+bcf:reviewer a prov:Person, prov:Agent ;
+    dcterms:identifier "reviewer@example.org" ;
+    foaf:name "BCF Reviewer" .
+
+bcf:status_scheme a skos:ConceptScheme ; skos:prefLabel "Test issue statuses"@en .
+
+bcf:status_open a bcfOWL:TopicStatus ; skos:inScheme bcf:status_scheme ; skos:prefLabel "Open"@en .
+
+bcf:status_in_progress a bcfOWL:TopicStatus ; skos:inScheme bcf:status_scheme ; skos:prefLabel "In progress"@en .
+
+bcf:status_closed a bcfOWL:TopicStatus ; skos:inScheme bcf:status_scheme ; skos:prefLabel "Closed"@en .
+
+bcf:type_scheme a skos:ConceptScheme ; skos:prefLabel "Test issue types"@en .
+
+bcf:type_defect a bcfOWL:TopicType ; skos:inScheme bcf:type_scheme ; skos:prefLabel "Defect"@en .
+
+bcf:type_inspection a bcfOWL:TopicType ; skos:inScheme bcf:type_scheme ; skos:prefLabel "Inspection request"@en .
+
+bcf:priority_scheme a skos:ConceptScheme ; skos:prefLabel "Test priorities"@en .
+
+bcf:priority_medium a bcfOWL:Priority ; skos:inScheme bcf:priority_scheme ; skos:prefLabel "Medium"@en .
+
+bcf:label_scheme a skos:ConceptScheme ; skos:prefLabel "Test labels"@en .
+
+bcf:label_picture a bcfOWL:Label ; skos:inScheme bcf:label_scheme ; skos:prefLabel "Picture documentation"@en .
+
+bcf:stage_scheme a skos:ConceptScheme ; skos:prefLabel "Test stages"@en .
+
+bcf:stage_existing a bcfOWL:Stage ; skos:inScheme bcf:stage_scheme ; skos:prefLabel "Existing-condition survey"@en .
+
+bcf:topic_d678e93b-6a64-4858-a18f-ca068af0b23e a bcfOWL:Topic ;
+    dcterms:identifier "d678e93b-6a64-4858-a18f-ca068af0b23e" ;
+    dcterms:title "Inspect PointSpace_Picture-2" ;
+    dcterms:description "Synthetic BCF test issue generated for the picture PointSpace_Picture-2." ;
+    dcterms:creator bcf:test_author ;
+    dcterms:created "2026-07-16T08:47:40Z"^^xsd:dateTime ;
+    bcfOWL:hasProject bcf:project ;
+    bcfOWL:hasTopicStatus bcf:status_in_progress ;
+    bcfOWL:hasTopicType bcf:type_defect ;
+    bcfOWL:hasPriority bcf:priority_medium ;
+    bcfOWL:hasLabels bcf:label_picture ;
+    bcfOWL:hasStage bcf:stage_existing ;
+    bcfOWL:hasReferenceLink domhof:pointspace-picture-2 ;
+    schema:about domhof:pointspace-picture-2 .
+
+bcf:viewpoint_7c4ba4dd-71b4-4b16-9915-a5378066a906 a bcfOWL:Viewpoint ;
+    dcterms:identifier "7c4ba4dd-71b4-4b16-9915-a5378066a906" ;
+    dcterms:creator bcf:test_author ;
+    dcterms:created "2026-07-16T08:47:40Z"^^xsd:dateTime ;
+    bcfOWL:hasProject bcf:project ;
+    bcfOWL:hasTopic bcf:topic_d678e93b-6a64-4858-a18f-ca068af0b23e ;
+    bcfOWL:hasPerspectiveCamera domhof:capture_pointspace-picture-2 ;
+    bcfOWL:hasSnapshot domhof:snapshot_pointspace-picture-2 ;
+    bcfOWL:hasDefaultVisibility true ;
+    bcfOWL:spacesVisible true ;
+    bcfOWL:spaceBoundariesVisible false ;
+    bcfOWL:openingsVisible true .
+
+bcf:comment_67a23e2b-69ef-4dfd-955f-ee72a6a43cd3 a bcfOWL:Comment ;
+    dcterms:identifier "67a23e2b-69ef-4dfd-955f-ee72a6a43cd3" ;
+    dcterms:creator bcf:test_author ;
+    dcterms:created "2026-07-16T08:47:41Z"^^xsd:dateTime ;
+    bcfOWL:hasCommentText "Inspect Damage" ;
+    bcfOWL:hasProject bcf:project ;
+    bcfOWL:hasTopic bcf:topic_d678e93b-6a64-4858-a18f-ca068af0b23e ;
+    bcfOWL:hasViewpoint bcf:viewpoint_7c4ba4dd-71b4-4b16-9915-a5378066a906 .
+
+bcf:title_assertion_d678e93b-6a64-4858-a18f-ca068af0b23e a prov:Entity ;
+    rdf:reifies <<( bcf:topic_d678e93b-6a64-4858-a18f-ca068af0b23e dcterms:title "Inspect PointSpace_Picture-2" )>> ;
+    prov:wasGeneratedBy bcf:status_change_1_d678e93b-6a64-4858-a18f-ca068af0b23e .
+
+bcf:status_assertion_1_d678e93b-6a64-4858-a18f-ca068af0b23e a prov:Entity ;
+    rdf:reifies <<( bcf:topic_d678e93b-6a64-4858-a18f-ca068af0b23e bcfOWL:hasTopicStatus bcf:status_open )>> ;
+    prov:wasGeneratedBy bcf:status_change_1_d678e93b-6a64-4858-a18f-ca068af0b23e ;
+    prov:wasInvalidatedBy bcf:status_change_2_d678e93b-6a64-4858-a18f-ca068af0b23e .
+
+bcf:status_change_1_d678e93b-6a64-4858-a18f-ca068af0b23e a prov:Activity ;
+    prov:wasAssociatedWith bcf:test_author ;
+    prov:endedAtTime "2026-07-16T08:47:40Z"^^xsd:dateTime .
+
+bcf:status_assertion_2_d678e93b-6a64-4858-a18f-ca068af0b23e a prov:Entity ;
+    rdf:reifies <<( bcf:topic_d678e93b-6a64-4858-a18f-ca068af0b23e bcfOWL:hasTopicStatus bcf:status_in_progress )>> ;
+    prov:wasGeneratedBy bcf:status_change_2_d678e93b-6a64-4858-a18f-ca068af0b23e ;
+    prov:wasRevisionOf bcf:status_assertion_1_d678e93b-6a64-4858-a18f-ca068af0b23e .
+
+bcf:status_change_2_d678e93b-6a64-4858-a18f-ca068af0b23e a prov:Activity ;
+    prov:wasAssociatedWith bcf:test_author ;
+    prov:endedAtTime "2026-07-16T08:47:42Z"^^xsd:dateTime .
+
+bcf:topic_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 a bcfOWL:Topic ;
+    dcterms:identifier "33dee1ed-202f-486b-bc8c-7b3dc034ccf1" ;
+    dcterms:title "Inspect PointSpace_Picture-4" ;
+    dcterms:description "Synthetic BCF test issue generated for the picture PointSpace_Picture-4." ;
+    dcterms:creator bcf:test_author ;
+    dcterms:created "2026-07-16T08:48:05Z"^^xsd:dateTime ;
+    bcfOWL:hasProject bcf:project ;
+    bcfOWL:hasTopicStatus bcf:status_in_progress ;
+    bcfOWL:hasTopicType bcf:type_defect ;
+    bcfOWL:hasPriority bcf:priority_medium ;
+    bcfOWL:hasLabels bcf:label_picture ;
+    bcfOWL:hasStage bcf:stage_existing ;
+    bcfOWL:hasReferenceLink domhof:pointspace-picture-4 ;
+    schema:about domhof:pointspace-picture-4 .
+
+bcf:viewpoint_3ba25dcf-991f-4319-98d9-cb2ecfa7f369 a bcfOWL:Viewpoint ;
+    dcterms:identifier "3ba25dcf-991f-4319-98d9-cb2ecfa7f369" ;
+    dcterms:creator bcf:test_author ;
+    dcterms:created "2026-07-16T08:48:05Z"^^xsd:dateTime ;
+    bcfOWL:hasProject bcf:project ;
+    bcfOWL:hasTopic bcf:topic_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 ;
+    bcfOWL:hasPerspectiveCamera domhof:capture_pointspace-picture-4 ;
+    bcfOWL:hasSnapshot domhof:snapshot_pointspace-picture-4 ;
+    bcfOWL:hasDefaultVisibility true ;
+    bcfOWL:spacesVisible true ;
+    bcfOWL:spaceBoundariesVisible false ;
+    bcfOWL:openingsVisible true .
+
+bcf:title_assertion_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 a prov:Entity ;
+    rdf:reifies <<( bcf:topic_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 dcterms:title "Inspect PointSpace_Picture-4" )>> ;
+    prov:wasGeneratedBy bcf:status_change_1_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 .
+
+bcf:status_assertion_1_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 a prov:Entity ;
+    rdf:reifies <<( bcf:topic_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 bcfOWL:hasTopicStatus bcf:status_open )>> ;
+    prov:wasGeneratedBy bcf:status_change_1_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 ;
+    prov:wasInvalidatedBy bcf:status_change_2_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 .
+
+bcf:status_change_1_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 a prov:Activity ;
+    prov:wasAssociatedWith bcf:test_author ;
+    prov:endedAtTime "2026-07-16T08:48:05Z"^^xsd:dateTime .
+
+bcf:status_assertion_2_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 a prov:Entity ;
+    rdf:reifies <<( bcf:topic_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 bcfOWL:hasTopicStatus bcf:status_in_progress )>> ;
+    prov:wasGeneratedBy bcf:status_change_2_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 ;
+    prov:wasRevisionOf bcf:status_assertion_1_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 .
+
+bcf:status_change_2_33dee1ed-202f-486b-bc8c-7b3dc034ccf1 a prov:Activity ;
+    prov:wasAssociatedWith bcf:test_author ;
+    prov:endedAtTime "2026-07-16T08:48:17Z"^^xsd:dateTime .
+
+bcf:topic_5a52cbe2-edd7-41d8-b610-fab29397cc74 a bcfOWL:Topic ;
+    dcterms:identifier "5a52cbe2-edd7-41d8-b610-fab29397cc74" ;
+    dcterms:title "Inspect PointSpace_Picture-5" ;
+    dcterms:description "Synthetic BCF test issue generated for the picture PointSpace_Picture-5." ;
+    dcterms:creator bcf:test_author ;
+    dcterms:created "2026-07-16T08:47:06Z"^^xsd:dateTime ;
+    bcfOWL:hasProject bcf:project ;
+    bcfOWL:hasTopicStatus bcf:status_in_progress ;
+    bcfOWL:hasTopicType bcf:type_defect ;
+    bcfOWL:hasPriority bcf:priority_medium ;
+    bcfOWL:hasLabels bcf:label_picture ;
+    bcfOWL:hasStage bcf:stage_existing ;
+    bcfOWL:hasReferenceLink domhof:pointspace-picture-5 ;
+    schema:about domhof:pointspace-picture-5 .
+
+bcf:viewpoint_8c61fb85-b73e-4182-988f-d7e5988d348d a bcfOWL:Viewpoint ;
+    dcterms:identifier "8c61fb85-b73e-4182-988f-d7e5988d348d" ;
+    dcterms:creator bcf:test_author ;
+    dcterms:created "2026-07-16T08:47:06Z"^^xsd:dateTime ;
+    bcfOWL:hasProject bcf:project ;
+    bcfOWL:hasTopic bcf:topic_5a52cbe2-edd7-41d8-b610-fab29397cc74 ;
+    bcfOWL:hasPerspectiveCamera domhof:capture_pointspace-picture-5 ;
+    bcfOWL:hasSnapshot domhof:snapshot_pointspace-picture-5 ;
+    bcfOWL:hasDefaultVisibility true ;
+    bcfOWL:spacesVisible true ;
+    bcfOWL:spaceBoundariesVisible false ;
+    bcfOWL:openingsVisible true .
+
+bcf:comment_1a37f501-a647-4092-afd7-c410bc84ae1d a bcfOWL:Comment ;
+    dcterms:identifier "1a37f501-a647-4092-afd7-c410bc84ae1d" ;
+    dcterms:creator bcf:test_author ;
+    dcterms:created "2026-07-16T08:47:08Z"^^xsd:dateTime ;
+    bcfOWL:hasCommentText "Take comparison measurements during the next site inspection." ;
+    bcfOWL:hasProject bcf:project ;
+    bcfOWL:hasTopic bcf:topic_5a52cbe2-edd7-41d8-b610-fab29397cc74 ;
+    bcfOWL:hasViewpoint bcf:viewpoint_8c61fb85-b73e-4182-988f-d7e5988d348d .
+
+bcf:title_assertion_5a52cbe2-edd7-41d8-b610-fab29397cc74 a prov:Entity ;
+    rdf:reifies <<( bcf:topic_5a52cbe2-edd7-41d8-b610-fab29397cc74 dcterms:title "Inspect PointSpace_Picture-5" )>> ;
+    prov:wasGeneratedBy bcf:status_change_1_5a52cbe2-edd7-41d8-b610-fab29397cc74 .
+
+bcf:status_assertion_1_5a52cbe2-edd7-41d8-b610-fab29397cc74 a prov:Entity ;
+    rdf:reifies <<( bcf:topic_5a52cbe2-edd7-41d8-b610-fab29397cc74 bcfOWL:hasTopicStatus bcf:status_open )>> ;
+    prov:wasGeneratedBy bcf:status_change_1_5a52cbe2-edd7-41d8-b610-fab29397cc74 ;
+    prov:wasInvalidatedBy bcf:status_change_2_5a52cbe2-edd7-41d8-b610-fab29397cc74 .
+
+bcf:status_change_1_5a52cbe2-edd7-41d8-b610-fab29397cc74 a prov:Activity ;
+    prov:wasAssociatedWith bcf:test_author ;
+    prov:endedAtTime "2026-07-16T08:47:06Z"^^xsd:dateTime .
+
+bcf:status_assertion_2_5a52cbe2-edd7-41d8-b610-fab29397cc74 a prov:Entity ;
+    rdf:reifies <<( bcf:topic_5a52cbe2-edd7-41d8-b610-fab29397cc74 bcfOWL:hasTopicStatus bcf:status_in_progress )>> ;
+    prov:wasGeneratedBy bcf:status_change_2_5a52cbe2-edd7-41d8-b610-fab29397cc74 ;
+    prov:wasRevisionOf bcf:status_assertion_1_5a52cbe2-edd7-41d8-b610-fab29397cc74 .
+
+bcf:status_change_2_5a52cbe2-edd7-41d8-b610-fab29397cc74 a prov:Activity ;
+    prov:wasAssociatedWith bcf:test_author ;
+    prov:endedAtTime "2026-07-16T08:47:09Z"^^xsd:dateTime .

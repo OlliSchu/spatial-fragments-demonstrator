@@ -1,0 +1,58 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+
+# The visual state of every Viewpoint: lines, clipping planes, and bitmaps.
+#
+# One UNION branch per geometry kind, rather than three OPTIONAL blocks in one
+# pattern. Independent OPTIONALs would produce the cross product of the three
+# collections for each Viewpoint that has more than one of them.
+#
+# Coordinates travel in the local frame they were authored in. The ingest
+# projects them into the Project reference space once, with the resolved camera
+# pose.
+CONSTRUCT {
+  ?viewpoint bcfOWL:hasLine ?line ;
+    bcfOWL:hasClippingPlane ?clippingPlane ;
+    bcfOWL:hasBitmap ?bitmap .
+
+  ?line bcfOWL:hasStartPoint ?lineStart ;
+    bcfOWL:hasEndPoint ?lineEnd .
+
+  ?clippingPlane bcfOWL:hasLocation ?clippingLocation ;
+    bcfOWL:hasDirection ?clippingDirection .
+
+  ?bitmap dcterms:identifier ?bitmapGuid ;
+    bcfOWL:hasBitmapImage ?bitmapImage ;
+    bcfOWL:hasLocation ?bitmapLocation ;
+    bcfOWL:hasNormal ?bitmapNormal ;
+    bcfOWL:hasUpVector ?bitmapUp ;
+    bcfOWL:hasHeight ?bitmapHeight .
+  ?bitmapImage dcat:distribution ?bitmapDistribution .
+  ?bitmapDistribution dcat:mediaType ?bitmapMediaType .
+}
+WHERE {
+  {
+    ?viewpoint bcfOWL:hasLine ?line .
+    ?line bcfOWL:hasStartPoint ?lineStart ;
+      bcfOWL:hasEndPoint ?lineEnd .
+  }
+  UNION
+  {
+    ?viewpoint bcfOWL:hasClippingPlane ?clippingPlane .
+    ?clippingPlane bcfOWL:hasLocation ?clippingLocation ;
+      bcfOWL:hasDirection ?clippingDirection .
+  }
+  UNION
+  {
+    ?viewpoint bcfOWL:hasBitmap ?bitmap .
+    ?bitmap bcfOWL:hasBitmapImage ?bitmapImage ;
+      bcfOWL:hasLocation ?bitmapLocation ;
+      bcfOWL:hasNormal ?bitmapNormal ;
+      bcfOWL:hasUpVector ?bitmapUp ;
+      bcfOWL:hasHeight ?bitmapHeight .
+    OPTIONAL { ?bitmap dcterms:identifier ?bitmapGuid }
+    ?bitmapImage dcat:distribution ?bitmapDistribution .
+    ?bitmapDistribution dcat:mediaType ?bitmapMediaType .
+  }
+}

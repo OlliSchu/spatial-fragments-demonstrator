@@ -1,0 +1,20 @@
+# The matrix of each (space, sheet) pair of a page: it maps the space into
+# the frame of the sheet, through the Asset Space root.
+#
+# The pairs travel together: the same space appears on several sheets with a
+# different matrix on each. The viewer replaces the VALUES rows with the
+# pairs of the page, and <urn:spatial-viewer:asset-root> with the root.
+PREFIX spot-q: <https://design-computation-rwth.github.io/spot-demonstrator/spot-q#>
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX bot: <https://w3id.org/bot#>
+
+SELECT ?space ?sheet ?matrix WHERE {
+  VALUES (?space ?sheet) { (<urn:spatial-viewer:space> <urn:spatial-viewer:sheet>) }
+  SERVICE <http://localhost:4001/fs/spot-q> {
+    ?space spot-q:transformationMatrix [
+      spot-q:target ?sheet ;
+      spot-q:root <urn:spatial-viewer:asset-root> ;
+      spot-q:value ?matrix
+    ] .
+  }
+}

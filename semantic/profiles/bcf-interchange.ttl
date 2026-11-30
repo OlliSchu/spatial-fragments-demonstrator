@@ -1,0 +1,103 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prof:    <http://www.w3.org/ns/dx/prof/> .
+@prefix role:    <http://www.w3.org/ns/dx/prof/role/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix :        <profiles/> .
+
+#################################################################
+#  BCF interchange profile
+#
+#  How this deployment models BCF coordination content, and which subset of
+#  the graph the BCF 3.0 API projects. Conformance to this profile is what a
+#  BCF client depends on.
+#################################################################
+
+:bcf-interchange
+        a               prof:Profile ;
+        dcterms:title   "Spatial Fragments Demonstrator interchange profile"@en ;
+        dcterms:description """bcfOWL 1.0.0 as used by this deployment: the
+coordination classes, the extension schema, and the BCF 3.0 projection served
+by the BCF API."""@en ;
+        dcterms:issued  "2026-07-31"^^xsd:date ;
+        prof:hasToken   "bcf-interchange" ;
+        prof:isProfileOf :base-linked-data , :provenance ;
+        rdfs:seeAlso    <> .
+
+#################################################################
+#  Vocabulary and validation
+#################################################################
+
+:bcf-interchange prof:hasResource :bcf-vocabulary , :bcf-shapes .
+
+:bcf-vocabulary
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Vocabulary ;
+        dcterms:title   "bcfOWL 1.0.0"@en ;
+        dcterms:format  "text/turtle" ;
+        dcterms:conformsTo <https://w3id.org/bcfOWL#> ;
+        prof:hasArtifact <https://w3id.org/bcfOWL> .
+
+:bcf-shapes
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Validation ;
+        dcterms:title   "bcf-shapes: SHACL profile for bcfOWL"@en ;
+        dcterms:description """The structural contract that the OWL file deliberately
+does not state. OWL cardinality infers rather than validates under the
+open-world assumption, so cardinality, mutual exclusion, and controlled
+vocabulary rules live in SHACL.
+
+The shapes target the BCF coordination layer only. They do not target
+`sosa:Observation`, `sosa:Sensor`, or the media. A picture is unconstrained
+until a Viewpoint references it."""@en ;
+        dcterms:format  "text/turtle" ;
+        prof:hasArtifact <https://github.com/Design-Computation-RWTH/bcf-shapes> .
+
+#################################################################
+#  Modeling conventions
+#################################################################
+
+:bcf-interchange prof:hasResource :bcf-extension-schema .
+
+:bcf-extension-schema
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "Extension schema as SKOS"@en ;
+        dcterms:description """Topic status, type, label, priority, and stage are
+`skos:Concept` instances in a `skos:ConceptScheme`, reached from the project
+through `bcfOWL:hasExtensionSchema`. They are not string literals.
+
+A BCF client that expects the plain strings of the BCF XML formats reads the
+`skos:prefLabel` of the concept. The IRI is the stable identifier; the label
+is display text and may be localized."""@en .
+
+#################################################################
+#  API projection
+#################################################################
+
+:bcf-interchange prof:hasResource :bcf-api-projection , :bcf-competency-queries ,
+        :bcf-satellite-snapshot .
+
+:bcf-satellite-snapshot
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Guidance ;
+        dcterms:title   "BCF Satellite snapshot semantics"@en ;
+        dcterms:description "The BCF Satellite serves a read-only startup snapshot. The BCF API checks its Dataset ID and digest against the Graph Gateway before startup."@en .
+
+:bcf-api-projection
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Specification ;
+        dcterms:title   "BCF 3.0 API projection"@en ;
+        dcterms:description """The BCF API serves a read-only BCF 3.0 projection of this
+graph. The projection is lossy by design: it exposes what the BCF 3.0 schema
+can express, and omits the statement-level provenance and the spatial
+detail. Use SPARQL for anything the projection drops."""@en ;
+        prof:hasArtifact <semantic/queries/bcf-api/> .
+
+:bcf-competency-queries
+        a               prof:ResourceDescriptor ;
+        prof:hasRole    role:Example ;
+        dcterms:title   "bcfOWL competency questions"@en ;
+        dcterms:description """The queries that this profile is designed to answer. They
+are the executable statement of its scope. They are in the bcfOWL-demonstrator
+repository, together with a dataset and the expected results."""@en .

@@ -1,0 +1,76 @@
+# Topic events for the BCF Event Service.
+#
+# Every event is derived from statement provenance; none is asserted. A reifier
+# without prov wasRevisionOf records the statement first being made, which is
+# the Topic coming into existence. One with it records a field changing value.
+# Time and author come from the activity, so several fields changed by one edit
+# share a date and an actor and belong to one event.
+#
+# `shared/bcf-projection/events.ts` implements the same resolution. The
+# two are kept in step this query is the executable statement of the semantics,
+# and the TypeScript is what the service runs.
+#
+# Requires SPARQL 1.2 triple-term support.
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?projectId ?topicGuid ?date ?author ?activity ?type ?value
+WHERE {
+  ?topic a bcfOWL:Topic ;
+    bcfOWL:hasProject/dcterms:identifier ?projectId ;
+    dcterms:identifier ?topicGuid .
+
+  ?assertion a prov:Entity ;
+    rdf:reifies <<( ?topic ?predicate ?object )>> ;
+    prov:wasGeneratedBy ?activity .
+
+  ?activity prov:wasAssociatedWith ?agent ;
+            prov:endedAtTime ?date .
+
+  OPTIONAL { ?agent dcterms:identifier ?agentId }
+  OPTIONAL { ?agent foaf:name ?agentName }
+  BIND(COALESCE(?agentId, ?agentName, STR(?agent)) AS ?author)
+
+  # The BCF event type of each reified Topic field. A predicate absent here
+  # produces no event an invented type would put a value in the response that
+  # no BCF client can interpret. bcfOWL:hasReferenceLink is reified, but BCF
+  # 3.0 defines no event type for it, so it is absent.
+  VALUES (?predicate ?field) {
+    (dcterms:title          "title")
+    (dcterms:description    "description")
+    (bcfOWL:hasTopicStatus  "status")
+    (bcfOWL:hasTopicType    "type")
+    (bcfOWL:hasPriority     "priority")
+    (bcfOWL:hasStage        "stage")
+    (bcfOWL:hasLabels       "label")
+    (bcfOWL:hasAssignedTo   "assigned_to")
+    (bcfOWL:hasDueDate      "due_date")
+  }
+
+  BIND(EXISTS { ?assertion prov:wasRevisionOf ?previous } AS ?isRevision)
+  BIND(IF(?isRevision, CONCAT(?field, "_updated"), "topic_created") AS ?type)
+
+  # A creation reports no value the event says the Topic came into existence,
+  # not what one of its fields happened to be set to.
+  OPTIONAL {
+    ?object skos:prefLabel ?conceptLabel .
+    FILTER(LANG(?conceptLabel) = "en")
+  }
+  OPTIONAL { ?object dcterms:identifier ?objectId }
+  OPTIONAL { ?object foaf:name ?objectName }
+  BIND(
+    IF(
+      ?isRevision,
+      # A concept keeps its label and an agent its name; a literal keeps its
+      # lexical form. STR covers both remaining cases, so this always resolves.
+      COALESCE(?conceptLabel, ?objectId, ?objectName, STR(?object)),
+      ""
+    ) AS ?value
+  )
+}
+ORDER BY ?date ?topicGuid ?type

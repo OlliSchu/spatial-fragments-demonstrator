@@ -1,0 +1,79 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+
+# Comments together with the statement-level provenance of their text.
+#
+# The reification and PROV triples travel raw. modified_date is not computed
+# here: it is a MAX over the revision chain, which the ingest derives once
+# rather than the query recomputing per request.
+CONSTRUCT {
+  ?comment rdf:type bcfOWL:Comment ;
+    bcfOWL:hasProject ?project ;
+    bcfOWL:hasTopic ?topic ;
+    dcterms:identifier ?guid ;
+    dcterms:created ?date ;
+    dcterms:creator ?creator ;
+    bcfOWL:hasCommentText ?text ;
+    bcfOWL:hasViewpoint ?viewpoint ;
+    bcfOWL:modifiedBy ?assertedModifier .
+
+  ?creator dcterms:identifier ?creatorId ;
+    foaf:name ?creatorName .
+  ?assertedModifier dcterms:identifier ?assertedModifierId ;
+    foaf:name ?assertedModifierName .
+
+  ?viewpoint dcterms:identifier ?viewpointGuid .
+
+  ?assertion rdf:reifies <<( ?comment bcfOWL:hasCommentText ?assertedValue )>> ;
+    prov:wasGeneratedBy ?activity ;
+    prov:wasRevisionOf ?previousAssertion ;
+    prov:wasInvalidatedBy ?endingActivity .
+  ?activity prov:endedAtTime ?activityEnd ;
+    prov:wasAssociatedWith ?activityAgent .
+  ?activityAgent dcterms:identifier ?activityAgentId ;
+    foaf:name ?activityAgentName .
+  ?endingActivity prov:endedAtTime ?endingEnd ;
+    prov:wasAssociatedWith ?endingAgent .
+  ?endingAgent dcterms:identifier ?endingAgentId ;
+    foaf:name ?endingAgentName .
+}
+WHERE {
+  ?comment rdf:type bcfOWL:Comment ;
+    bcfOWL:hasProject ?project ;
+    bcfOWL:hasTopic ?topic ;
+    dcterms:identifier ?guid ;
+    dcterms:created ?date ;
+    dcterms:creator ?creator ;
+    bcfOWL:hasCommentText ?text .
+
+  OPTIONAL { ?creator dcterms:identifier ?creatorId }
+  OPTIONAL { ?creator foaf:name ?creatorName }
+
+  OPTIONAL {
+    ?comment bcfOWL:hasViewpoint ?viewpoint .
+    ?viewpoint dcterms:identifier ?viewpointGuid .
+  }
+
+  OPTIONAL {
+    ?comment bcfOWL:modifiedBy ?assertedModifier .
+    OPTIONAL { ?assertedModifier dcterms:identifier ?assertedModifierId }
+    OPTIONAL { ?assertedModifier foaf:name ?assertedModifierName }
+  }
+
+  OPTIONAL {
+    ?assertion rdf:reifies <<( ?comment bcfOWL:hasCommentText ?assertedValue )>> .
+    OPTIONAL { ?assertion prov:wasRevisionOf ?previousAssertion }
+    OPTIONAL {
+      ?assertion prov:wasGeneratedBy ?activity .
+      OPTIONAL { ?activity prov:endedAtTime ?activityEnd }
+      OPTIONAL {
+        ?activity prov:wasAssociatedWith ?activityAgent .
+        OPTIONAL { ?activityAgent dcterms:identifier ?activityAgentId }
+        OPTIONAL { ?activityAgent foaf:name ?activityAgentName }
+      }
+    }
+  }
+}

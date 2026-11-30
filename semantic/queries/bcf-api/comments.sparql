@@ -1,0 +1,76 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+
+SELECT DISTINCT ?projectId ?comment ?guid ?date ?author ?text ?topicGuid
+                ?viewpointGuid ?modifiedDate ?modifiedAuthor
+WHERE {
+  ?comment a bcfOWL:Comment ;
+    bcfOWL:hasProject/dcterms:identifier ?projectId ;
+    bcfOWL:hasTopic ?topic ;
+    dcterms:identifier ?guid ;
+    dcterms:created ?date ;
+    dcterms:creator ?creator ;
+    bcfOWL:hasCommentText ?text .
+  ?topic dcterms:identifier ?topicGuid .
+
+  OPTIONAL { ?creator dcterms:identifier ?creatorId }
+  OPTIONAL { ?creator foaf:name ?creatorName }
+  BIND(COALESCE(?creatorId, ?creatorName, STR(?creator)) AS ?author)
+
+  OPTIONAL {
+    ?comment bcfOWL:hasViewpoint/dcterms:identifier ?viewpointGuid .
+  }
+
+  OPTIONAL {
+    {
+      SELECT ?comment (MAX(?candidateModifiedDate) AS ?modifiedDate)
+      WHERE {
+        ?comment a bcfOWL:Comment .
+        ?assertion rdf:reifies <<(
+            ?comment bcfOWL:hasCommentText ?value
+          )>> ;
+          prov:wasGeneratedBy ?activity ;
+          prov:wasRevisionOf ?previousAssertion .
+        ?activity prov:endedAtTime ?candidateModifiedDate .
+      }
+      GROUP BY ?comment
+    }
+    ?latestAssertion rdf:reifies <<(
+        ?comment bcfOWL:hasCommentText ?latestValue
+      )>> ;
+      prov:wasGeneratedBy ?latestActivity ;
+      prov:wasRevisionOf ?previousAssertion .
+    ?latestActivity prov:endedAtTime ?modifiedDate ;
+      prov:wasAssociatedWith ?derivedModifier .
+    OPTIONAL { ?derivedModifier dcterms:identifier ?derivedModifierId }
+    OPTIONAL { ?derivedModifier foaf:name ?derivedModifierName }
+    BIND(
+      COALESCE(
+        ?derivedModifierId,
+        ?derivedModifierName,
+        STR(?derivedModifier)
+      ) AS ?derivedModifiedAuthor
+    )
+  }
+
+  OPTIONAL {
+    ?comment bcfOWL:modifiedBy ?assertedModifier .
+    OPTIONAL { ?assertedModifier dcterms:identifier ?assertedModifierId }
+    OPTIONAL { ?assertedModifier foaf:name ?assertedModifierName }
+    BIND(
+      COALESCE(
+        ?assertedModifierId,
+        ?assertedModifierName,
+        STR(?assertedModifier)
+      ) AS ?assertedModifiedAuthor
+    )
+  }
+  BIND(
+    COALESCE(?derivedModifiedAuthor, ?assertedModifiedAuthor)
+    AS ?modifiedAuthor
+  )
+}
+ORDER BY ?date ?guid

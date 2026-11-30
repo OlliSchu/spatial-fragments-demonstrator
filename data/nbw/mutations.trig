@@ -1,0 +1,283 @@
+#!lbcf-entry retraction 0
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix spot-sg: <https://w3id.org/spot/sg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Mutation: Placement refined with SPOT-SG
+#   actor:     http://localhost:4000/scene/agent/agent-1
+#   committed: 2026-10-12T09:54:02Z
+###############################################################################
+
+<http://localhost:4000/scene/span-1> spot:hasAppearance <http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw> .
+
+#!lbcf-entry delta 0
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix spot-sg: <https://w3id.org/spot/sg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Mutation: Placement refined with SPOT-SG
+#   actor:     http://localhost:4000/scene/agent/agent-1
+#   committed: 2026-10-12T09:54:02Z
+###############################################################################
+
+<http://localhost:4000/scene/span-1> spot:hasAppearance <http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw_sg> .
+<http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw_sg> a <https://w3id.org/spot#AssetAppearance> .
+<http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw_sg> spot:appearsIn <http://localhost:4000/scene/assetspace-nbw> .
+<http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw_sg> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-142.488571,0,0,1]"^^<https://w3id.org/gom#columnMajorArray> .
+<http://localhost:4000/scene/span-1> spot-sg:hasBoundingBox "[-33.899937,-8.916505,-11.479156,33.899937,8.916505,11.479156]"^^<https://w3id.org/spot/sg#boundingBoxArray> .
+
+<http://localhost:4000/scene/activity-0ccdc08a-00cb-40f6-9c74-6b9e519b231e>
+    a prov:Activity ;
+    rdfs:label "Placement refined with SPOT-SG"@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/agent/agent-1> ;
+    prov:used <http://localhost:4000/scene/documentspace-nibelungen-bridge-project-number> ;
+    prov:endedAtTime "2026-10-12T09:54:02Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/agent/agent-1> a prov:Agent ; rdfs:label "agent-1" .
+
+<http://localhost:4000/scene/assertion-1b6b70d1-e6e3-4e37-9470-24ed388293d0>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-1> spot:hasAppearance <http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/register-0001-spaces> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/activity-0ccdc08a-00cb-40f6-9c74-6b9e519b231e> .
+
+<http://localhost:4000/scene/assertion-15398429-ef7b-4cc2-b9d6-1ad398e41863>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-1> spot:hasAppearance <http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw_sg> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-0ccdc08a-00cb-40f6-9c74-6b9e519b231e> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/assertion-1b6b70d1-e6e3-4e37-9470-24ed388293d0> .
+
+<http://localhost:4000/scene/assertion-3328431a-8249-4f96-9518-297c188e7b38>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw_sg> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-142.488571,0,0,1]"^^<https://w3id.org/gom#columnMajorArray> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-0ccdc08a-00cb-40f6-9c74-6b9e519b231e> .
+
+<http://localhost:4000/scene/appearance_span-1_in_assetspace-nbw_sg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/activity-0ccdc08a-00cb-40f6-9c74-6b9e519b231e> .
+
+<http://localhost:4000/scene/assertion-2a12ca52-fde3-4dea-916b-a0d6e7d27464>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-1> spot-sg:hasBoundingBox "[-33.899937,-8.916505,-11.479156,33.899937,8.916505,11.479156]"^^<https://w3id.org/spot/sg#boundingBoxArray> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-0ccdc08a-00cb-40f6-9c74-6b9e519b231e> .
+
+#!lbcf-entry retraction 1
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix spot-sg: <https://w3id.org/spot/sg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Mutation: Placement refined with SPOT-SG
+#   actor:     http://localhost:4000/scene/agent/agent-1
+#   committed: 2026-10-12T09:54:05Z
+###############################################################################
+
+<http://localhost:4000/scene/span-2> spot:hasAppearance <http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw> .
+
+#!lbcf-entry delta 1
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix spot-sg: <https://w3id.org/spot/sg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Mutation: Placement refined with SPOT-SG
+#   actor:     http://localhost:4000/scene/agent/agent-1
+#   committed: 2026-10-12T09:54:05Z
+###############################################################################
+
+<http://localhost:4000/scene/span-2> spot:hasAppearance <http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw_sg> .
+<http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw_sg> a <https://w3id.org/spot#AssetAppearance> .
+<http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw_sg> spot:appearsIn <http://localhost:4000/scene/assetspace-nbw> .
+<http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw_sg> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-51.538635,0,0,1]"^^<https://w3id.org/gom#columnMajorArray> .
+<http://localhost:4000/scene/span-2> spot-sg:hasBoundingBox "[-57.050005,-8.916505,-11.479156,57.050005,8.916505,11.479156]"^^<https://w3id.org/spot/sg#boundingBoxArray> .
+
+<http://localhost:4000/scene/activity-6edb75f4-d3e7-4075-b5af-924fe6933cf5>
+    a prov:Activity ;
+    rdfs:label "Placement refined with SPOT-SG"@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/agent/agent-1> ;
+    prov:used <http://localhost:4000/scene/documentspace-nibelungen-bridge-project-number> ;
+    prov:endedAtTime "2026-10-12T09:54:05Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/agent/agent-1> a prov:Agent ; rdfs:label "agent-1" .
+
+<http://localhost:4000/scene/assertion-cae62b4a-5d14-493b-9714-3708776ce8ba>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-2> spot:hasAppearance <http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/register-0001-spaces> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/activity-6edb75f4-d3e7-4075-b5af-924fe6933cf5> .
+
+<http://localhost:4000/scene/assertion-f5fee8a5-090c-4003-a41e-a773a30e3aae>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-2> spot:hasAppearance <http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw_sg> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-6edb75f4-d3e7-4075-b5af-924fe6933cf5> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/assertion-cae62b4a-5d14-493b-9714-3708776ce8ba> .
+
+<http://localhost:4000/scene/assertion-e68a2865-864f-4a5d-936d-4c918ee02613>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw_sg> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,-51.538635,0,0,1]"^^<https://w3id.org/gom#columnMajorArray> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-6edb75f4-d3e7-4075-b5af-924fe6933cf5> .
+
+<http://localhost:4000/scene/appearance_span-2_in_assetspace-nbw_sg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/activity-6edb75f4-d3e7-4075-b5af-924fe6933cf5> .
+
+<http://localhost:4000/scene/assertion-76a4d5ce-b8e0-4754-9300-75c29de030a1>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-2> spot-sg:hasBoundingBox "[-57.050005,-8.916505,-11.479156,57.050005,8.916505,11.479156]"^^<https://w3id.org/spot/sg#boundingBoxArray> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-6edb75f4-d3e7-4075-b5af-924fe6933cf5> .
+
+#!lbcf-entry retraction 2
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix spot-sg: <https://w3id.org/spot/sg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Mutation: Placement refined with SPOT-SG
+#   actor:     http://localhost:4000/scene/agent/agent-1
+#   committed: 2026-10-12T09:54:08Z
+###############################################################################
+
+<http://localhost:4000/scene/span-3> spot:hasAppearance <http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw> .
+
+#!lbcf-entry delta 2
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix spot-sg: <https://w3id.org/spot/sg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Mutation: Placement refined with SPOT-SG
+#   actor:     http://localhost:4000/scene/agent/agent-1
+#   committed: 2026-10-12T09:54:08Z
+###############################################################################
+
+<http://localhost:4000/scene/span-3> spot:hasAppearance <http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw_sg> .
+<http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw_sg> a <https://w3id.org/spot#AssetAppearance> .
+<http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw_sg> spot:appearsIn <http://localhost:4000/scene/assetspace-nbw> .
+<http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw_sg> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,62.621353,0,0,1]"^^<https://w3id.org/gom#columnMajorArray> .
+<http://localhost:4000/scene/span-3> spot-sg:hasBoundingBox "[-57.109987,-8.916505,-11.479156,57.109987,8.916505,11.479156]"^^<https://w3id.org/spot/sg#boundingBoxArray> .
+
+<http://localhost:4000/scene/activity-7fe9dabe-b6a6-461f-9361-65bc14fa8cb3>
+    a prov:Activity ;
+    rdfs:label "Placement refined with SPOT-SG"@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/agent/agent-1> ;
+    prov:used <http://localhost:4000/scene/documentspace-nibelungen-bridge-project-number> ;
+    prov:endedAtTime "2026-10-12T09:54:08Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/agent/agent-1> a prov:Agent ; rdfs:label "agent-1" .
+
+<http://localhost:4000/scene/assertion-5f237d71-d5bf-4e02-97c3-abb773aa410d>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-3> spot:hasAppearance <http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/register-0001-spaces> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/activity-7fe9dabe-b6a6-461f-9361-65bc14fa8cb3> .
+
+<http://localhost:4000/scene/assertion-d331d549-58d3-4069-b973-133fef212867>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-3> spot:hasAppearance <http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw_sg> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-7fe9dabe-b6a6-461f-9361-65bc14fa8cb3> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/assertion-5f237d71-d5bf-4e02-97c3-abb773aa410d> .
+
+<http://localhost:4000/scene/assertion-924c462c-d7b5-4bda-9277-a3dfd25048f8>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw_sg> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,62.621353,0,0,1]"^^<https://w3id.org/gom#columnMajorArray> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-7fe9dabe-b6a6-461f-9361-65bc14fa8cb3> .
+
+<http://localhost:4000/scene/appearance_span-3_in_assetspace-nbw_sg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/activity-7fe9dabe-b6a6-461f-9361-65bc14fa8cb3> .
+
+<http://localhost:4000/scene/assertion-1c11f785-1532-4131-8ea8-45d14c1e6264>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-3> spot-sg:hasBoundingBox "[-57.109987,-8.916505,-11.479156,57.109987,8.916505,11.479156]"^^<https://w3id.org/spot/sg#boundingBoxArray> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-7fe9dabe-b6a6-461f-9361-65bc14fa8cb3> .
+
+#!lbcf-entry retraction 3
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix spot-sg: <https://w3id.org/spot/sg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Mutation: Placement refined with SPOT-SG
+#   actor:     http://localhost:4000/scene/agent/agent-1
+#   committed: 2026-10-12T09:54:12Z
+###############################################################################
+
+<http://localhost:4000/scene/span-4> spot:hasAppearance <http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw> .
+
+#!lbcf-entry delta 3
+@prefix gom: <https://w3id.org/gom#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spot: <https://w3id.org/spot#> .
+@prefix spot-sg: <https://w3id.org/spot/sg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Mutation: Placement refined with SPOT-SG
+#   actor:     http://localhost:4000/scene/agent/agent-1
+#   committed: 2026-10-12T09:54:12Z
+###############################################################################
+
+<http://localhost:4000/scene/span-4> spot:hasAppearance <http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw_sg> .
+<http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw_sg> a <https://w3id.org/spot#AssetAppearance> .
+<http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw_sg> spot:appearsIn <http://localhost:4000/scene/assetspace-nbw> .
+<http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw_sg> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,148.059952,0,0,1]"^^<https://w3id.org/gom#columnMajorArray> .
+<http://localhost:4000/scene/span-4> spot-sg:hasBoundingBox "[-28.328587,-8.916505,-11.479156,28.328587,8.916505,11.479156]"^^<https://w3id.org/spot/sg#boundingBoxArray> .
+
+<http://localhost:4000/scene/activity-7a1b2e94-26ed-45da-8770-348c5d70402b>
+    a prov:Activity ;
+    rdfs:label "Placement refined with SPOT-SG"@en ;
+    prov:wasAssociatedWith <http://localhost:4000/scene/agent/agent-1> ;
+    prov:used <http://localhost:4000/scene/documentspace-nibelungen-bridge-project-number> ;
+    prov:endedAtTime "2026-10-12T09:54:12Z"^^xsd:dateTime .
+
+<http://localhost:4000/scene/agent/agent-1> a prov:Agent ; rdfs:label "agent-1" .
+
+<http://localhost:4000/scene/assertion-558de7b0-f1b5-46a6-a577-fb83bb8339cd>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-4> spot:hasAppearance <http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/spatial-history/activity/register-0001-spaces> ;
+    prov:wasInvalidatedBy <http://localhost:4000/scene/activity-7a1b2e94-26ed-45da-8770-348c5d70402b> .
+
+<http://localhost:4000/scene/assertion-6dd61075-b9ba-4d40-b63e-70140123db79>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-4> spot:hasAppearance <http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw_sg> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-7a1b2e94-26ed-45da-8770-348c5d70402b> ;
+    prov:wasRevisionOf <http://localhost:4000/scene/assertion-558de7b0-f1b5-46a6-a577-fb83bb8339cd> .
+
+<http://localhost:4000/scene/assertion-4ac7b620-963e-4da8-b9ff-20c25e048acf>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw_sg> gom:hasTransformationMatrix "[1,0,0,0,0,1,0,0,0,0,1,0,148.059952,0,0,1]"^^<https://w3id.org/gom#columnMajorArray> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-7a1b2e94-26ed-45da-8770-348c5d70402b> .
+
+<http://localhost:4000/scene/appearance_span-4_in_assetspace-nbw_sg> a prov:Entity ; prov:wasGeneratedBy <http://localhost:4000/scene/activity-7a1b2e94-26ed-45da-8770-348c5d70402b> .
+
+<http://localhost:4000/scene/assertion-ead4341d-79ca-4503-86b1-7868df45f486>
+    a prov:Entity ;
+    rdf:reifies <<( <http://localhost:4000/scene/span-4> spot-sg:hasBoundingBox "[-28.328587,-8.916505,-11.479156,28.328587,8.916505,11.479156]"^^<https://w3id.org/spot/sg#boundingBoxArray> )>> ;
+    prov:wasGeneratedBy <http://localhost:4000/scene/activity-7a1b2e94-26ed-45da-8770-348c5d70402b> .

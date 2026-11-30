@@ -1,0 +1,116 @@
+# E2 Nibelungen bridge (CQ-P3): How were the spans placed at ?t?
+
+PREFIX ex:      <http://localhost:4000/scene/>
+PREFIX gom:     <https://w3id.org/gom#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX spot:    <https://w3id.org/spot#>
+PREFIX spot-am: <https://w3id.org/spot/am#>
+PREFIX spot-sg: <https://w3id.org/spot/sg#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?span ?method ?appearance ?matrix ?boundingBox
+       (COUNT(DISTINCT ?axisMapping) AS ?axisMappings)
+       (COUNT(DISTINCT ?pointMapping) AS ?boundaryPointMappings)
+       ?activity ?agent ?time ?source
+WHERE {
+  VALUES ?t { "2026-10-12T09:54:12Z"^^xsd:dateTime }
+  VALUES ?span { ex:span-1 ex:span-2 ex:span-3 ex:span-4 }
+
+  # The appearance of the span. The start of the link is also the activity
+  # that set it.
+  { ?span spot:hasAppearance ?appearance
+    FILTER NOT EXISTS { [] rdf:reifies <<( ?span spot:hasAppearance ?appearance )>> }
+    OPTIONAL { ?span prov:wasGeneratedBy ?activity . ?activity prov:endedAtTime ?time
+               OPTIONAL { ?activity prov:wasAssociatedWith ?agent }
+               OPTIONAL { ?activity prov:used ?source } } }
+  UNION
+  { ?r1 rdf:reifies <<( ?span spot:hasAppearance ?appearance )>>
+    OPTIONAL { ?r1 prov:wasGeneratedBy ?activity . ?activity prov:endedAtTime ?time
+               OPTIONAL { ?activity prov:wasAssociatedWith ?agent }
+               OPTIONAL { ?activity prov:used ?source }
+               FILTER NOT EXISTS { ?r1 prov:wasInvalidatedBy ?activity } }
+    OPTIONAL { ?r1 prov:wasInvalidatedBy/prov:endedAtTime ?linkTo } }
+
+  # SPOT-SG: the matrix of the appearance.
+  OPTIONAL {
+    { ?appearance gom:hasTransformationMatrix ?matrix
+      FILTER NOT EXISTS { [] rdf:reifies <<( ?appearance gom:hasTransformationMatrix ?matrix )>> }
+      OPTIONAL { ?appearance prov:wasGeneratedBy/prov:endedAtTime ?matrixFrom } }
+    UNION
+    { ?r2 rdf:reifies <<( ?appearance gom:hasTransformationMatrix ?matrix )>>
+      OPTIONAL { ?r2 prov:wasGeneratedBy ?g2 . ?g2 prov:endedAtTime ?matrixFrom
+                 FILTER NOT EXISTS { ?r2 prov:wasInvalidatedBy ?g2 } }
+      OPTIONAL { ?r2 prov:wasInvalidatedBy/prov:endedAtTime ?matrixTo } }
+    FILTER(COALESCE(?matrixFrom <= ?t, true) && COALESCE(?matrixTo > ?t, true))
+  }
+  BIND(IF(BOUND(?matrix), "SPOT-SG", "SPOT-AM") AS ?method)
+
+  # SPOT-SG: the bounding box of the span.
+  OPTIONAL {
+    { ?span spot-sg:hasBoundingBox ?boundingBox
+      FILTER NOT EXISTS { [] rdf:reifies <<( ?span spot-sg:hasBoundingBox ?boundingBox )>> }
+      OPTIONAL { ?span prov:wasGeneratedBy/prov:endedAtTime ?boxFrom } }
+    UNION
+    { ?r3 rdf:reifies <<( ?span spot-sg:hasBoundingBox ?boundingBox )>>
+      OPTIONAL { ?r3 prov:wasGeneratedBy ?g3 . ?g3 prov:endedAtTime ?boxFrom
+                 FILTER NOT EXISTS { ?r3 prov:wasInvalidatedBy ?g3 } }
+      OPTIONAL { ?r3 prov:wasInvalidatedBy/prov:endedAtTime ?boxTo } }
+    FILTER(COALESCE(?boxFrom <= ?t, true) && COALESCE(?boxTo > ?t, true))
+  }
+
+  # SPOT-AM: the axis mappings and the boundary point mappings that held at ?t.
+  {
+    # The appearance itself, so that an appearance without mappings stays.
+  } UNION {
+    { ?appearance spot-am:hasAxisMapping ?axisCandidate }
+    UNION
+    { ?axisRecord rdf:reifies <<( ?appearance spot-am:hasAxisMapping ?axisCandidate )>> }
+  } UNION {
+    { ?appearance spot-am:hasBoundaryPointMapping ?pointCandidate }
+    UNION
+    { ?pointRecord rdf:reifies <<( ?appearance spot-am:hasBoundaryPointMapping ?pointCandidate )>> }
+  }
+  BIND(IF(EXISTS {
+      ?appearance spot-am:hasAxisMapping ?axisCandidate .
+      FILTER NOT EXISTS { ?any rdf:reifies <<( ?appearance spot-am:hasAxisMapping ?axisCandidate )>> }
+      FILTER NOT EXISTS {
+        ?appearance prov:wasGeneratedBy ?made . ?made prov:endedAtTime ?madeAt .
+        FILTER(?madeAt > ?t)
+      }
+    } || EXISTS {
+      ?held rdf:reifies <<( ?appearance spot-am:hasAxisMapping ?axisCandidate )>> .
+      FILTER NOT EXISTS {
+        ?held prov:wasGeneratedBy ?born . ?born prov:endedAtTime ?bornAt .
+        FILTER(?bornAt > ?t)
+        FILTER NOT EXISTS { ?held prov:wasInvalidatedBy ?born }
+      }
+      FILTER NOT EXISTS {
+        ?held prov:wasInvalidatedBy ?ended . ?ended prov:endedAtTime ?endedAt .
+        FILTER(?endedAt <= ?t)
+      }
+    }, ?axisCandidate, ?none) AS ?axisMapping)
+  BIND(IF(EXISTS {
+      ?appearance spot-am:hasBoundaryPointMapping ?pointCandidate .
+      FILTER NOT EXISTS { ?any rdf:reifies <<( ?appearance spot-am:hasBoundaryPointMapping ?pointCandidate )>> }
+      FILTER NOT EXISTS {
+        ?appearance prov:wasGeneratedBy ?made . ?made prov:endedAtTime ?madeAt .
+        FILTER(?madeAt > ?t)
+      }
+    } || EXISTS {
+      ?held rdf:reifies <<( ?appearance spot-am:hasBoundaryPointMapping ?pointCandidate )>> .
+      FILTER NOT EXISTS {
+        ?held prov:wasGeneratedBy ?born . ?born prov:endedAtTime ?bornAt .
+        FILTER(?bornAt > ?t)
+        FILTER NOT EXISTS { ?held prov:wasInvalidatedBy ?born }
+      }
+      FILTER NOT EXISTS {
+        ?held prov:wasInvalidatedBy ?ended . ?ended prov:endedAtTime ?endedAt .
+        FILTER(?endedAt <= ?t)
+      }
+    }, ?pointCandidate, ?none) AS ?pointMapping)
+
+  FILTER(COALESCE(?time <= ?t, true) && COALESCE(?linkTo > ?t, true))
+}
+GROUP BY ?span ?method ?appearance ?matrix ?boundingBox ?activity ?agent ?time ?source
+ORDER BY ?span ?source

@@ -1,0 +1,533 @@
+/* The Evaluation mode, including the E3 workflow. */
+
+/* Evaluation mode. The aside takes one third of the width and the viewport
+   two thirds. The id raises the specificity above the collapsed-panel rules,
+   which set their own columns. */
+.evaluation-panel {
+  display: none;
+}
+#workspace.evaluation-mode {
+  grid-template-columns: minmax(360px, 1fr) minmax(0, 2fr);
+}
+#workspace.evaluation-mode .outliner-panel,
+#workspace.evaluation-mode .right-column,
+#workspace.evaluation-mode .aside-tab {
+  display: none;
+}
+#workspace.evaluation-mode .evaluation-panel {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+}
+#workspace.evaluation-mode .viewport {
+  grid-column: 2;
+  grid-row: 1;
+}
+.evaluation-scenarios {
+  display: flex;
+  gap: 0;
+  padding: 10px 12px 0;
+}
+.evaluation-scenarios button {
+  border-radius: 0;
+  min-width: 52px;
+}
+.evaluation-scenarios button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.evaluation-scenarios button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.evaluation-scenarios button[aria-selected="true"] {
+  border-color: var(--accent-red);
+  background: var(--accent-red-soft);
+}
+.evaluation-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px 0;
+}
+.evaluation-panel .evaluation-heading h2 {
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+.evaluation-project {
+  margin-left: auto;
+  color: var(--text-subtle);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.evaluation-description {
+  margin: 6px 12px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.evaluation-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 0;
+}
+.evaluation-variants button[aria-pressed="true"] {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+}
+.evaluation-time {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px 0;
+}
+.evaluation-time[hidden] {
+  display: none;
+}
+.evaluation-time label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.evaluation-time input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent-blue);
+}
+.evaluation-time-step {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.evaluation-editor {
+  flex: 0 1 44%;
+  min-height: 180px;
+  margin: 10px 12px 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+.evaluation-editor .cm-editor {
+  height: 100%;
+}
+.evaluation-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.evaluation-run {
+  border-color: var(--accent-red);
+  background: var(--accent-red);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+.evaluation-run:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.evaluation-status {
+  margin-left: auto;
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+.evaluation-results {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 12px 12px;
+}
+.evaluation-summary {
+  padding: 10px 0 6px;
+}
+.evaluation-summary p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+.evaluation-comparison.equal {
+  color: var(--accent-green-text);
+}
+.evaluation-comparison.different {
+  color: var(--accent-red-text);
+}
+.evaluation-note,
+.evaluation-empty {
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+.evaluation-error {
+  margin: 10px 0;
+  color: var(--accent-red-text);
+  white-space: pre-wrap;
+}
+.evaluation-excluded h3 {
+  margin: 16px 0 2px;
+  font-size: 12px;
+}
+.evaluation-excluded .evaluation-note {
+  margin: 0 0 6px;
+}
+.evaluation-table {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.evaluation-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font:
+    11px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.evaluation-table th {
+  position: sticky;
+  top: 0;
+  padding: 5px 8px;
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+}
+.evaluation-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.evaluation-table td.unbound {
+  color: var(--text-subtle);
+}
+.evaluation-table td.term-literal {
+  color: var(--accent-blue-text);
+}
+.evaluation-table tr.evaluation-row-linked {
+  cursor: pointer;
+}
+.evaluation-table tr.evaluation-row-linked:hover,
+.evaluation-table tr.evaluation-row-linked:focus-visible {
+  background: var(--control-hover);
+  outline: none;
+}
+.evaluation-table tr.selected {
+  background: var(--accent-red-soft);
+}
+.evaluation-table.excluded td {
+  color: var(--text-subtle);
+}
+
+/* The image of the selected result row, and its full-size view. */
+.evaluation-preview {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+  width: min(420px, calc(100% - 24px));
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--shadow) 45%, transparent);
+  overflow: hidden;
+}
+.evaluation-preview[hidden],
+#workspace:not(.evaluation-mode) .evaluation-preview {
+  display: none;
+}
+.evaluation-preview-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--control);
+  cursor: zoom-in;
+}
+.evaluation-preview-open img {
+  display: block;
+  width: 100%;
+  max-height: min(420px, 50vh);
+  object-fit: contain;
+}
+.evaluation-preview figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 10px;
+  font-size: 12px;
+}
+.evaluation-preview figcaption span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.evaluation-preview-close {
+  padding: 2px 7px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.evaluation-preview-close:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.evaluation-table tr.evaluation-row-image td:first-child::before {
+  content: "▣ ";
+  color: var(--text-subtle);
+}
+.evaluation-lightbox {
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  cursor: zoom-out;
+}
+.evaluation-lightbox::backdrop {
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+}
+.evaluation-lightbox img {
+  display: block;
+  max-width: calc(100vw - 50px);
+  max-height: calc(100vh - 84px);
+  object-fit: contain;
+}
+.evaluation-lightbox-caption {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.evaluation-empty {
+  margin: 0;
+  padding: 8px;
+}
+
+/* Evaluation: a scenario that runs as steps (E3) */
+.evaluation-workflow {
+  display: none;
+}
+.evaluation-panel.workflow .evaluation-variants,
+.evaluation-panel.workflow .evaluation-time,
+.evaluation-panel.workflow .evaluation-editor,
+.evaluation-panel.workflow .evaluation-toolbar,
+.evaluation-panel.workflow .evaluation-results {
+  display: none;
+}
+.evaluation-panel.workflow .evaluation-workflow {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 12px 12px;
+}
+.e3-notice {
+  margin: 8px 0 0;
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+.e3-settings,
+.e3-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.e3-settings {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.e3-field {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+}
+.e3-field span {
+  color: var(--text-muted);
+}
+.e3-field input {
+  min-width: 14em;
+}
+.e3-check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.e3-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.e3-step {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.e3-topic {
+  padding: 10px;
+  margin: 10px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-raised);
+}
+.e3-topic .evaluation-description {
+  margin: 4px 0 0;
+}
+.e3-step h3 {
+  margin: 0;
+  font-size: 13px;
+}
+.e3-step .evaluation-description {
+  margin: 4px 0 8px;
+}
+.e3-output:empty {
+  display: none;
+}
+.e3-output {
+  margin-top: 8px;
+}
+.e3-output h4,
+.e3-viewpoint h4 {
+  margin: 8px 0 4px;
+  font-size: 12px;
+}
+.e3-viewpoint {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.e3-viewpoint .e3-controls {
+  margin-top: 6px;
+}
+.e3-picture-preview {
+  display: block;
+  flex-basis: 100%;
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  object-position: left;
+  border-radius: 4px;
+}
+.e3-picture-preview[hidden] {
+  display: none;
+}
+.e3-frame-note {
+  flex-basis: 100%;
+  margin: 0;
+}
+.e3-frame-note[hidden] {
+  display: none;
+}
+.e3-snapshot {
+  display: block;
+  max-width: 100%;
+  margin-top: 6px;
+  border-radius: 4px;
+}
+.e3-status {
+  margin: 8px 0 0;
+  color: var(--text-subtle);
+  font-size: 12px;
+}
+.e3-status.error {
+  color: var(--accent-red-text);
+}
+/* One step runs at a time: the other buttons wait, the running one spins. */
+.e3-workflow button.e3-action:disabled {
+  cursor: progress;
+  opacity: 0.55;
+}
+.e3-workflow button.e3-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 1;
+}
+.e3-busy::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: e3-spin 0.8s linear infinite;
+}
+@keyframes e3-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e3-busy::before {
+    animation-duration: 2.4s;
+  }
+}
+.e3-view-switch {
+  display: flex;
+  margin: 8px 8px 0;
+}
+.e3-view-switch button {
+  padding: 3px 8px;
+  border-radius: 0;
+  font-size: 11px;
+}
+.e3-view-switch button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.e3-view-switch button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.e3-view-switch button[aria-pressed="true"] {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+}
+.e3-exchange {
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.e3-exchange summary {
+  padding: 5px 8px;
+  cursor: pointer;
+  font:
+    11px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.e3-exchange[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.e3-exchange h4,
+.e3-exchange h5,
+.e3-exchange p {
+  margin: 8px 8px 4px;
+  font-size: 11px;
+}
+.e3-code {
+  max-height: 22em;
+  margin: 0 8px 8px;
+  padding: 6px 8px;
+  overflow: auto;
+  border-radius: 4px;
+  background: var(--surface-raised);
+  font:
+    11px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre;
+}

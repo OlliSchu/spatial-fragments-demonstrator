@@ -1,0 +1,12 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX spot:    <https://w3id.org/spot#>
+
+# The rdf:type of every space that takes part in a placement.
+#
+# `normalizeScene` reads the type to tell a space from any other resource.
+# Anchored on the placement edges, which are the only spaces the ingest needs.
+CONSTRUCT { ?space rdf:type ?spaceType }
+WHERE {
+  { ?space spot:hasAppearance [] } UNION { [] spot:appearsIn ?space }
+  ?space rdf:type ?spaceType .
+}
