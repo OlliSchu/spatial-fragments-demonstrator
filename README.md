@@ -160,6 +160,6 @@ The IFC model of the Nibelungenbrücke is "3D-Modell auf Grundlage der Bestandsu
 
 ## Cite as
 
-Schulz, O. (2026). _Spatial Fragments Demonstrator_ (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+Schulz, O. (2026). _Spatial Fragments Demonstrator_ (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24666128
 
 [`CITATION.cff`](CITATION.cff) contains the same metadata in a machine-readable format.

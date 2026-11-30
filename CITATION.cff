@@ -15,6 +15,7 @@ authors:
     affiliation: "Design Computation, RWTH Aachen University"
     orcid: "https://orcid.org/0000-0002-4722-4621"
 version: 1.0.0
+doi: 10.5281/zenodo.24666128
 license: MIT
 repository-code: "https://github.com/OlliSchu/spatial-fragments-demonstrator"
 keywords:
